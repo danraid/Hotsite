@@ -51,7 +51,7 @@ export const source = {
     'Política de privacidade',
     'Política de cookies',
     'Conteúdo pendente de aprovação legal.',
-    'Pular para o conteúdo',
+    'Ir para o conteúdo',
     'Apresentação',
     'Consultar:',
     'Entender como funciona',

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from './ui/Container.astro';
+import Prose from './ui/Prose.astro';
+import { translator } from '../i18n/translate';
+
+interface Props {
+  cookies?: boolean;
+}
+
+const { cookies = false } = Astro.props;
+const { t } = translator(Astro.url.pathname);
+const heading = t(cookies ? 'Política de cookies' : 'Política de privacidade');
+const description = t(
+  cookies
+    ? 'Informações sobre cookies do site de Janaína Hollanda.'
+    : 'Informações de privacidade do site de Janaína Hollanda.',
+);
+---
+
+<BaseLayout title={`${heading} — Janaína Hollanda`} description={description} noindex>
+  <main id="main" class="legal-page">
+    <Container>
+      <Prose>
+        <h1>{heading}</h1>
+        <p>{t('Conteúdo pendente de aprovação legal.')}</p>
+      </Prose>
+    </Container>
+  </main>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-block: var(--space-section-y);
+  }
+</style>

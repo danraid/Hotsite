@@ -1,0 +1,19 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { locales, defaultLocale, localeInfo } from '../../i18n/locales';
+
+export function getStaticPaths() {
+  return locales
+    .filter((locale) => locale !== defaultLocale)
+    .flatMap((locale) =>
+      ['privacidade', 'cookies'].map((legal) => ({
+        params: { lang: localeInfo[locale].prefix.slice(1), legal },
+        props: { legal },
+      })),
+    );
+}
+
+const { legal } = Astro.props;
+---
+
+<LegalPage cookies={legal === 'cookies'} />
