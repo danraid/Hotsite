@@ -6,11 +6,18 @@ on:
       - main
       - develop
       - spec-010-footer-legal
+  workflow_dispatch:
+    inputs:
+      build_only:
+        description: 'Build and retain files without connecting to the VPS'
+        type: boolean
+        default: false
 
 jobs:
   deploy:
     name: Build and Deploy
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/spec-010-footer-legal'
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
 
@@ -39,6 +46,14 @@ jobs:
           PUBLIC_WORKSHOPS_URL: ${{ vars.PUBLIC_WORKSHOPS_URL }}
         run: npm run build
 
+      - name: Retain publishable static site
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotsite-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Define Target Directory
         id: target
         run: |
@@ -50,7 +65,38 @@ jobs:
             echo "environment=development" >> $GITHUB_OUTPUT
           fi
 
+      - name: Verify VPS SSH connectivity
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.build_only }}
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT || 22 }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import socket
+          import sys
+
+          host = os.environ.get("VPS_HOST", "").strip()
+          try:
+              port = int(os.environ.get("VPS_PORT", "22"))
+              if not host or not 1 <= port <= 65535:
+                  raise ValueError()
+          except ValueError:
+              sys.exit("Invalid or missing VPS_HOST/VPS_PORT. Check environment secrets.")
+
+          try:
+              with socket.create_connection((host, port), timeout=15):
+                  print("VPS TCP connection established.")
+          except socket.gaierror:
+              sys.exit("VPS hostname cannot be resolved. Check VPS_HOST.")
+          except TimeoutError:
+              sys.exit("VPS connection timed out. Check public IP, SSH port, firewall and network access.")
+          except OSError:
+              sys.exit("VPS TCP connection failed. Check SSH service and network access.")
+          PY
+
       - name: Deploy to VPS via SSH/SFTP
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.build_only }}
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
