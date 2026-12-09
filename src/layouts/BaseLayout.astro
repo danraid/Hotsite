@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/experience.css';
 import SkipLink from '../components/SkipLink.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -41,6 +42,9 @@ const analyticsRuntime = {
     <CookieConsent />
     <script>
       import { bootstrapAnalytics } from '../scripts/analytics-bootstrap.ts';
+      import { initSiteExperience } from '../scripts/site-experience';
+
+      initSiteExperience();
 
       const configElement = document.body.dataset.analyticsConfig;
 

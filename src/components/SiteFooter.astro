@@ -6,6 +6,7 @@ import { isConfiguredValue } from '../utils/config-value';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const { navigation, primaryCta, whatsapp, footer } = siteConfig;
+const homeLink = (href: string) => (Astro.url.pathname === '/' ? href : `/${href}`);
 const {
   professionalName,
   professionalTitle,
@@ -42,7 +43,7 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
             navigation.map((item) => (
               <li>
                 <NavLink
-                  href={item.href}
+                  href={homeLink(item.href)}
                   label={item.label}
                   variant="inline"
                   class="site-footer__link"

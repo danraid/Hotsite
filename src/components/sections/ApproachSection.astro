@@ -29,7 +29,11 @@ const SEPARATOR_AFTER_INDICES = new Set([1, 3, 4]);
     </Prose>
 
     <div class="approach__cta">
-      <SecondaryButton href={ctaHref} label={ctaLabel} ctaLocation="abordagem" />
+      <SecondaryButton
+        href={ctaHref === '#abordagem' ? '#atendimentos' : ctaHref}
+        label={ctaHref === '#abordagem' ? 'Ver modalidades de atendimento' : ctaLabel}
+        ctaLocation="abordagem"
+      />
     </div>
   </Container>
 </Section>

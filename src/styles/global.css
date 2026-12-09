@@ -1,11 +1,11 @@
 @import './tokens.css';
 
-@import '@fontsource/cormorant-garamond/400.css';
-@import '@fontsource/cormorant-garamond/500.css';
-@import '@fontsource/cormorant-garamond/600.css';
-@import '@fontsource/source-sans-3/400.css';
-@import '@fontsource/source-sans-3/500.css';
-@import '@fontsource/source-sans-3/600.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-500.css';
+@import '@fontsource/source-sans-3/latin-600.css';
 
 *,
 *::before,
@@ -27,6 +27,7 @@ html {
 #main,
 #hero,
 #contexto,
+#como-posso-ajudar,
 #atendimentos,
 #atendimento-individual,
 #constelacao-familiar,
@@ -36,7 +37,7 @@ html {
 #transicao,
 #como-funciona,
 #cta-final {
-  scroll-margin-top: var(--header-height);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 body {

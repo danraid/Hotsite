@@ -1,6 +1,7 @@
 ---
 import Prose from './ui/Prose.astro';
 import SecondaryButton from './ui/SecondaryButton.astro';
+import { siteConfig } from '../config/site.config';
 
 interface Props {
   id: string;
@@ -12,11 +13,14 @@ interface Props {
 }
 
 const { id, title, description, ctaLabel, ctaHref, serviceName } = Astro.props;
-const isExternal = ctaHref.startsWith('http');
+const isSelfLink = ctaHref === `#${id}`;
+const destination = isSelfLink ? siteConfig.primaryCta.href : ctaHref;
+const actionLabel = isSelfLink ? `Consultar: ${title}` : ctaLabel;
+const isExternal = destination.startsWith('https://');
 ---
 
-<article id={id} class="service-card" data-service-name={serviceName}>
-  <h3 class="service-card__title">{title}</h3>
+<article id={id} class="service-card" data-service-name={serviceName} aria-labelledby={`${id}-title`}>
+  <h3 id={`${id}-title`} class="service-card__title">{title}</h3>
 
   <Prose class="service-card__prose">
     {description.map((paragraph) => <p>{paragraph}</p>)}
@@ -24,8 +28,8 @@ const isExternal = ctaHref.startsWith('http');
 
   <div class="service-card__cta">
     <SecondaryButton
-      href={ctaHref}
-      label={ctaLabel}
+      href={destination}
+      label={actionLabel}
       external={isExternal}
       ctaLocation={`atendimentos-${id}`}
     />

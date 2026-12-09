@@ -13,7 +13,7 @@ const { id, title, variant = 'default', dataSectionId, class: className } = Astr
 <section
   id={id}
   class:list={['section', `section--${variant}`, className]}
-  aria-labelledby={title ? `${id}-title` : undefined}
+  aria-labelledby={id && (title || ['hero', 'contexto', 'como-posso-ajudar', 'abordagem', 'sobre', 'atendimentos', 'como-funciona', 'cta-final'].includes(id)) ? `${id}-title` : undefined}
   data-section-id={dataSectionId}
 >
   {

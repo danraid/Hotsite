@@ -12,26 +12,46 @@ const { primaryCta } = siteConfig;
 
 <Section id="hero" dataSectionId="hero">
   <Container class="hero__container">
-    <h1 class="hero__headline">{heroContent.headline}</h1>
+    <div class="hero__content">
+      <h1 id="hero-title" class="hero__headline">{heroContent.headline}</h1>
 
-    <Prose class="hero__prose">
-      <p>{heroContent.supportingCopy}</p>
-    </Prose>
+      <Prose class="hero__prose">
+        <p>{heroContent.supportingCopy}</p>
+      </Prose>
 
-    <div class="hero__ctas">
-      <PrimaryButton
-        href={primaryCta.href}
-        label={heroContent.primaryCtaLabel}
-        external={primaryCta.external}
-        ctaLocation="hero"
-        class="hero__cta"
-      />
-      <SecondaryButton
-        href={heroContent.secondaryCtaHref}
-        label={heroContent.secondaryCtaLabel}
-        ctaLocation="hero"
-        class="hero__cta"
-      />
+      <div class="hero__ctas">
+        <PrimaryButton
+          href={primaryCta.href}
+          label={heroContent.primaryCtaLabel}
+          external={primaryCta.external}
+          ctaLocation="hero"
+          class="hero__cta"
+        />
+        <SecondaryButton
+          href={heroContent.secondaryCtaHref}
+          label={heroContent.secondaryCtaLabel}
+          ctaLocation="hero"
+          class="hero__cta"
+        />
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 400" fill="none" focusable="false">
+        <circle class="hero-art__halo" cx="180" cy="194" r="132" />
+        <circle class="hero-art__ring" cx="180" cy="194" r="151" />
+        <path class="hero-art__orbit" d="M37 226C70 104 217 49 318 139C380 194 298 304 183 325C77 344 7 280 37 226Z" />
+        <g class="hero-art__branch">
+          <path d="M176 340C167 271 194 211 181 145C175 112 158 88 157 55" />
+          <path d="M181 257C130 252 92 218 78 175C133 182 170 211 181 257Z" />
+          <path d="M185 222C223 180 272 171 309 182C281 229 229 244 185 222Z" />
+          <path d="M181 178C136 166 105 137 97 98C140 111 171 140 181 178Z" />
+          <path d="M178 149C200 104 235 77 277 73C259 122 225 150 178 149Z" />
+          <path d="M161 90C130 63 128 35 135 15C163 35 175 60 161 90Z" />
+        </g>
+        <circle class="hero-art__seed" cx="269" cy="276" r="5" />
+        <circle class="hero-art__seed" cx="70" cy="116" r="3" />
+      </svg>
     </div>
   </Container>
 </Section>

@@ -19,7 +19,11 @@ const hasPortrait = portrait !== null;
       </Prose>
 
       <div class="about__cta">
-        <SecondaryButton href={ctaHref} label={ctaLabel} ctaLocation="sobre" />
+        <SecondaryButton
+          href={ctaHref === '#sobre' ? '#como-funciona' : ctaHref}
+          label={ctaHref === '#sobre' ? 'Entender como funciona' : ctaLabel}
+          ctaLocation="sobre"
+        />
       </div>
     </div>
 
