@@ -32,6 +32,34 @@ export function initSiteExperience(): void {
   );
   sections.forEach((section) => reveal.observe(section));
 
+  // Reveal individual content when it actually enters the viewport.
+  // Never hide content before observation: no-JS and reduced-motion remain usable.
+  const contentMotion = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.setAttribute('data-scroll-entered', '');
+        contentMotion.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -24px 0px' },
+  );
+  const motionGroups = [
+    ['rise', '.hero__copy > *, .section-intro > *, .section-note'],
+    ['left', '.about__portrait, .approach__grid > div > :is(h2, p)'],
+    ['right', '.hero__media, .approach__grid > img, .about__grid > div > :is(h2, p, a)'],
+    ['card', '.themes__chips li, .service-card, .approach__pillar, .process-steps li'],
+    ['rise', '.service-card__body > :is(h3, p, a), .process-steps li > :is(h3, p)'],
+    ['rise', '.contact__inner > :is(h2, p, a), .site-footer__column, .site-footer__meta'],
+  ] as const;
+  motionGroups.forEach(([kind, selector]) => {
+    document.querySelectorAll<HTMLElement>(selector).forEach((element, index) => {
+      element.dataset.scrollMotion = kind;
+      element.dataset.scrollDelay = String(index % 3);
+      contentMotion.observe(element);
+    });
+  });
+
   // Animate each icon when it becomes visible, without mouse interaction.
   // Finite animations preserve reading comfort and respect reduced-motion in CSS.
   const iconMotion = new IntersectionObserver(
