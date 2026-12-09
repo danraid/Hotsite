@@ -66,7 +66,11 @@ const homeLink = (href: string) => (Astro.url.pathname === '/' ? href : `/${href
 >
   <button type="button" class="mobile-nav-drawer__close" data-close-menu>Fechar menu</button>
   <nav class="mobile-nav-drawer__nav" aria-label="Principal">
-    {navigation.map((item) => <NavLink href={homeLink(item.href)} label={item.label} variant="drawer" />)}
+    {
+      navigation.map((item) => (
+        <NavLink href={homeLink(item.href)} label={item.label} variant="drawer" />
+      ))
+    }
   </nav>
 </div>
 
@@ -91,8 +95,7 @@ const homeLink = (href: string) => (Astro.url.pathname === '/' ? href : `/${href
 
     function getBackgroundElements(): Element[] {
       return Array.from(document.body.children).filter(
-        (element) =>
-          !element.matches('.mobile-nav-overlay, .mobile-nav-drawer, script'),
+        (element) => !element.matches('.mobile-nav-overlay, .mobile-nav-drawer, script'),
       );
     }
 

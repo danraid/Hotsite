@@ -39,7 +39,9 @@ export function initSiteExperience(): void {
     },
     { rootMargin: '-20% 0px -55% 0px' },
   );
-  sections.filter((section) => navIds.has(section.id)).forEach((section) => updateNav.observe(section));
+  sections
+    .filter((section) => navIds.has(section.id))
+    .forEach((section) => updateNav.observe(section));
 
   const initial = window.location.hash.slice(1);
   setCurrent(navIds.has(initial) ? initial : 'hero');
