@@ -139,14 +139,16 @@ function serviceHref(service: (typeof services)[number]) {
 
     <Section id="sobre" dataSectionId="sobre" class="about">
       <Container class="about__grid">
-        <img
-          src="/assets/sobre.webp"
-          alt={c('aboutAlt')}
-          width="1050"
-          height="1408"
-          loading="lazy"
-          decoding="async"
-        />
+        <div class="about__portrait">
+          <img
+            src="/assets/sobre.webp"
+            alt={c('aboutAlt')}
+            width="1050"
+            height="1408"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
         <div>
           <p class="eyebrow">{c('aboutEyebrow')}</p>
           <h2 id="sobre-title">{c('aboutTitle')}</h2>

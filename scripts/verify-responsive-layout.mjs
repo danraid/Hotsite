@@ -55,6 +55,14 @@ try {
             tagline: rect('.site-footer__tagline'),
             copy: rect('.hero__copy'),
             photo: rect('.hero__media img'),
+            portraitFrame: rect('.about__portrait'),
+            portraitImage: rect('.about__portrait img'),
+            individualImage: rect('#atendimento-individual img'),
+            individualPosition: getComputedStyle(
+              document.querySelector('#atendimento-individual img'),
+            ).objectPosition,
+            individualFit: getComputedStyle(document.querySelector('#atendimento-individual img'))
+              .objectFit,
             lines,
             scrollWidth: document.documentElement.scrollWidth,
             iconAnimation: getComputedStyle(document.querySelector('.feature-icon svg'))
@@ -88,6 +96,19 @@ try {
         } else {
           assert.ok(layout.copy.bottom <= layout.photo.top + 1, `hero stack: ${name}`);
         }
+
+        // Framing is responsive and uses the original, unmodified photographs.
+        const frame = layout.portraitFrame;
+        const portrait = layout.portraitImage;
+        const visibleTop = (frame.top - portrait.top) / portrait.height;
+        assert.ok(frame.height <= 521, `about portrait height: ${name}`);
+        assert.ok(Math.abs(frame.width / frame.height - 0.8) < 0.02, `about ratio: ${name}`);
+        assert.ok(visibleTop >= 0.33 && visibleTop <= 0.45, `about sky crop: ${name}`);
+        assert.ok(Math.abs(frame.bottom - portrait.bottom) < 1, `about bottom crop: ${name}`);
+        const service = layout.individualImage;
+        assert.ok(Math.abs(service.width / service.height - 1.5) < 0.02, `service ratio: ${name}`);
+        assert.equal(layout.individualPosition, '50% 7%', `service focus: ${name}`);
+        assert.equal(layout.individualFit, 'cover', `service fit: ${name}`);
 
         assert.ok(layout.scrollWidth <= width + 1, `horizontal overflow: ${name}`);
         console.log(`PASS: ${name}`);
