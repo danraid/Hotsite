@@ -15,8 +15,8 @@ const homeLink = (anchor: string) => (isHome ? anchor : href(`/${anchor}`));
 
 <header class="site-header">
   <Container class="site-header__inner">
-    <a href={homeLink('#hero')} class="site-header__brand">
-      {siteName}
+    <a href={homeLink('#hero')} class="site-header__brand" aria-label={siteName}>
+      <img src="/assets/logo-lockup-light.svg" alt="" width="1746" height="475" />
     </a>
 
     <nav class="site-header__nav" aria-label={t('Principal')}>

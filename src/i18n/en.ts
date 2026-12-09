@@ -60,7 +60,7 @@ Explore my approach
     .split('\n'),
   about: `
 A journey devoted to studying the mind, human behaviour and paths to transformation.
-I am Janaína Hollanda, with postgraduate studies in neuroscience, cognitive behavioural therapy and transpersonal therapy. I also hold postgraduate training in logotherapy from the Portuguese Institute of Logotherapy in Lisbon, and training in family constellations.
+I am Janaina Raid, with postgraduate studies in neuroscience, cognitive behavioural therapy and transpersonal therapy. I also hold postgraduate training in logotherapy from the Portuguese Institute of Logotherapy in Lisbon, and training in family constellations.
 Throughout my journey, I have understood that caring for mental health goes beyond seeking relief from symptoms.
 We need to consider the whole person: their story, relationships, thoughts, emotions, values and the way they have learned to find their place in life.
 Lasting transformation does not happen only when we understand our experiences rationally. It happens when we integrate awareness, emotion, history, choices and meaning.
@@ -147,10 +147,10 @@ Accept
 Language
 Contact information coming soon.
 Hello, I would like to schedule an initial conversation.
-Privacy information for Janaína Hollanda's website.
-Cookie information for Janaína Hollanda's website.
-Janaína Hollanda | Therapeutic support and personal development
-A private, welcoming space for therapeutic support, emotional awareness and personal development. Explore individual sessions, family constellations and workshops.
+Privacy information for Janaina Raid's website.
+Cookie information for Janaina Raid's website.
+Janaina Raid | Therapeutic support and personal development
+A welcoming space for listening and personal development. Explore Janaina Raid's therapeutic support and schedule an initial conversation.
 `
     .trim()
     .split('\n'),

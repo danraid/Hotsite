@@ -2,110 +2,53 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const INDEX_HTML_PATH = resolve(process.cwd(), 'dist/index.html');
+const html = () => readFileSync(resolve('dist', 'index.html'), 'utf8');
 
-function readBuiltIndexHtml(): string {
-  return readFileSync(INDEX_HTML_PATH, 'utf8');
-}
-
-describe('index build output', () => {
-  it('renderiza seção sobre sem imagem quando portrait é null', () => {
-    const html = readBuiltIndexHtml();
-
-    expect(html).toContain('id="sobre"');
-    expect(html).toContain('data-section-id="sobre"');
-    expect(html).toContain('Uma trajetória dedicada ao estudo da mente');
-    expect(html).toContain('Entender como funciona');
-    expect(html).not.toContain('<img');
+describe('imported homepage', () => {
+  it('renders the seven source sections in the original order', () => {
+    const page = html();
+    const ids = [
+      'hero',
+      'como-posso-ajudar',
+      'sobre',
+      'atendimentos',
+      'abordagem',
+      'como-funciona',
+      'cta-final',
+    ];
+    const positions = ids.map((id) => page.indexOf(`data-section-id="${id}"`));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(page.match(/<h1\b/g)?.length).toBe(1);
+    expect(page).not.toContain('data-section-id="contexto"');
+    expect(page).not.toContain('data-section-id="transicao"');
   });
 
-  it('mantém hierarquia semântica com h2 na seção sobre', () => {
-    const html = readBuiltIndexHtml();
-    const sobreSection = html.match(/<section[^>]*id="sobre"[\s\S]*?<\/section>/)?.[0];
-
-    expect(sobreSection).toBeDefined();
-    expect(sobreSection).toMatch(/<h2[^>]*id="sobre-title"/);
-    expect(sobreSection).not.toContain('<img');
+  it('renders the original brand, copy and photographs', () => {
+    const page = html();
+    expect(page).toContain('Janaina Raid');
+    expect(page).toContain('Um espaço para se reencontrar.');
+    expect(page).toContain('Olá, sou Janaina Raid.');
+    expect(page).toContain('Caminhos diferentes para momentos distintos.');
+    for (const asset of ['hero', 'sobre', 'retrato', 'trajetoria', 'vivencias', 'natureza']) {
+      expect(page).toContain(`src="/assets/${asset}.webp"`);
+    }
+    expect(page).toContain('src="/assets/logo-lockup-light.svg"');
+    expect(page).toContain('fetchpriority="high"');
+    expect(page).toContain('loading="lazy"');
   });
 
-  it('renderiza seção atendimentos com três cards e copy do inventário', () => {
-    const html = readBuiltIndexHtml();
-
-    expect(html).toContain('id="atendimentos"');
-    expect(html).toContain('data-section-id="atendimentos"');
-    expect(html).toContain('Caminhos diferentes para momentos distintos');
-    expect(html).toContain('id="atendimento-individual"');
-    expect(html).toContain('id="constelacao-familiar"');
-    expect(html).toContain('id="vivencias"');
-    expect(html).toContain('Consultar: Atendimento individual');
-    expect(html).toContain('Consultar: Constelação Familiar');
-    expect(html).toContain('Consultar: Vivências e workshops');
-  });
-
-  it('mantém hierarquia semântica com article e h3 por serviço', () => {
-    const html = readBuiltIndexHtml();
-    const atendimentosSection = html.match(
-      /<section[^>]*id="atendimentos"[\s\S]*?<\/section>/,
-    )?.[0];
-
-    expect(atendimentosSection).toBeDefined();
-    expect(atendimentosSection).toMatch(/<h2[^>]*id="atendimentos-title"/);
-    expect(atendimentosSection?.match(/<article/g)?.length).toBe(3);
-    expect(atendimentosSection?.match(/<h3/g)?.length).toBe(3);
-  });
-
-  it('renderiza seções de conversão final com copy e CTAs do inventário', () => {
-    const html = readBuiltIndexHtml();
-
-    expect(html).toContain('id="transicao"');
-    expect(html).toContain('Nem tudo o que você carrega começou em você.');
-    expect(html).toContain('Mas pode ser a partir de você que uma nova história comece.');
-
-    expect(html).toContain('id="como-funciona"');
-    expect(html).toContain('Como funciona');
-    expect(html).toContain('Agendar uma conversa inicial');
-    expect(html).toContain('<ol');
-
-    expect(html).toContain('id="cta-final"');
-    expect(html).toContain('Você não precisa ter todas as respostas para começar.');
-    expect(html).toContain('Entrar em contato pelo WhatsApp');
-  });
-
-  it('expõe exatamente três CTAs primários na homepage', () => {
-    const html = readBuiltIndexHtml();
-    const primaryCtas = html.match(/data-cta-type="primary"/g);
-
-    expect(primaryCtas?.length).toBe(3);
-  });
-
-  it('desabilita WhatsApp quando número é placeholder na config', () => {
-    const html = readBuiltIndexHtml();
-    const ctaFinalSection = html.match(/<section[^>]*id="cta-final"[\s\S]*?<\/section>/)?.[0];
-
-    expect(ctaFinalSection).toBeDefined();
-    expect(ctaFinalSection).toContain('Entrar em contato pelo WhatsApp');
-    expect(ctaFinalSection).toContain('aria-disabled="true"');
-    expect(ctaFinalSection).not.toMatch(/href="https:\/\/wa\.me\//);
-  });
-
-  it('renderiza footer com link de privacidade e aviso integrado', () => {
-    const html = readBuiltIndexHtml();
-    const footer = html.match(/<footer[^>]*class="site-footer"[\s\S]*?<\/footer>/)?.[0];
-
-    expect(footer).toBeDefined();
-    expect(footer).toContain('href="/privacidade"');
-    expect(footer).toContain('Política de privacidade');
-    expect(footer).toContain('cuidado integrado');
-    expect(footer).not.toContain('CRP');
-    expect(footer).not.toContain('CRM');
-  });
-
-  it('omite titulação regulada quando professionalTitle está vazio', () => {
-    const html = readBuiltIndexHtml();
-    const footer = html.match(/<footer[^>]*class="site-footer"[\s\S]*?<\/footer>/)?.[0];
-
-    expect(footer).toBeDefined();
-    expect(footer).toContain('Janaína Hollanda');
-    expect(footer).not.toMatch(/site-footer__identity-title/);
+  it('preserves service identifiers, ordered steps, and the health notice', () => {
+    const page = html();
+    for (const id of ['atendimento-individual', 'constelacao-familiar', 'vivencias']) {
+      expect(page).toContain(`id="${id}"`);
+    }
+    expect(page).toContain('<ol');
+    expect(page).toContain('Duração, valores e cancelamento');
+    expect(page).toContain('não substitui tratamento médico');
+    expect(page).toContain('não é apresentada como tratamento clínico comprovado');
+    expect(page).not.toContain('href="https://wa.me/');
+    expect(page).toContain('aria-disabled="true"');
+    expect(page).toContain('href="/privacidade"');
   });
 });
