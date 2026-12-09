@@ -1,7 +1,7 @@
 /**
  * Central site configuration — Janaína Hollanda hotsite
  *
- * IMPORTANT: Replace all #TODO-* placeholder values before launch.
+ * Configure verified public destinations at build time (see .env.example).
  * CTAs, contact details, and metadata must be verified with the client.
  *
  * ## Conversion destinations (PROD-002)
@@ -24,6 +24,8 @@
 
 import { heroContent } from '../content/hero';
 import { truncateMetaDescription } from '../utils/truncate-meta-description';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { resolvePublicSettings } from './public-settings';
 
 export type ConversionDestinationType = 'url' | 'whatsapp' | 'form';
 
@@ -91,32 +93,41 @@ export interface SiteConfig {
     description: string;
     canonical: string;
     ogImage: string;
+    indexable: boolean;
   };
   navigation: NavItem[];
   footer: FooterConfig;
 }
 
+const settings = resolvePublicSettings(import.meta.env);
+const whatsapp: WhatsAppConfig = {
+  number: settings.whatsappNumber,
+  prefillMessage: 'Olá, gostaria de agendar uma conversa inicial.',
+  enabled: Boolean(settings.whatsappNumber),
+};
+const whatsappUrl = buildWhatsAppUrl(whatsapp);
+const bookingHref =
+  settings.bookingUrl ||
+  whatsappUrl ||
+  (settings.contactEmail ? `mailto:${settings.contactEmail}` : '/#cta-final');
+
 export const siteConfig: SiteConfig = {
   siteName: 'Janaína Hollanda',
+  workshopsUrl: settings.workshopsUrl,
 
-  // #TODO-booking-url — replace with confirmed scheduling URL before launch
+  // Confirm all configured destinations before publishing.
   primaryCta: {
     label: 'Agendar uma conversa',
-    href: '#TODO-booking-url',
-    external: true,
-    type: 'url',
+    href: bookingHref,
+    external: bookingHref.startsWith('https://'),
+    type: !settings.bookingUrl && whatsappUrl ? 'whatsapp' : 'url',
   },
 
   get booking(): BookingConfig {
     return siteConfig.primaryCta;
   },
 
-  whatsapp: {
-    // #TODO-whatsapp-number — replace with verified WhatsApp number (digits only, country code)
-    number: '#TODO-whatsapp-number',
-    prefillMessage: 'Olá, gostaria de agendar uma conversa inicial.',
-    enabled: false,
-  },
+  whatsapp,
 
   analytics: {
     // OPEN — set provider when owner defines analytics platform
@@ -127,19 +138,16 @@ export const siteConfig: SiteConfig = {
   },
 
   contact: {
-    // #TODO-contact-email — replace before launch
-    email: '#TODO-contact-email',
-    // #TODO-contact-phone — replace before launch
-    phone: '#TODO-contact-phone',
+    email: settings.contactEmail,
+    phone: settings.contactPhone ? `+${settings.contactPhone}` : '',
   },
 
   metadata: {
     title: 'Janaína Hollanda — Acompanhamento terapêutico e desenvolvimento pessoal',
     description: truncateMetaDescription(heroContent.supportingCopy),
-    // #TODO-canonical-url — replace with production domain before launch
-    canonical: 'https://example.com',
-    // #TODO-og-image — replace with approved 1200×630 asset before launch
-    ogImage: '/og-image.jpg',
+    canonical: settings.canonical,
+    ogImage: settings.ogImage,
+    indexable: settings.indexable,
   },
 
   navigation: [
@@ -154,9 +162,8 @@ export const siteConfig: SiteConfig = {
     professionalName: 'Janaína Hollanda',
     // OPEN — não preencher sem verificação
     professionalTitle: '',
-    // OPEN — substituir antes do lançamento
-    email: '',
-    phone: '',
+    email: settings.contactEmail,
+    phone: settings.contactPhone ? `+${settings.contactPhone}` : '',
     // OPEN — região de atendimento presencial
     region: '',
     privacyPolicyPath: '/privacidade',
