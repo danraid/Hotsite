@@ -16,7 +16,8 @@ const pageTitle = title ?? metadata.title;
 const pageDescription = description ?? metadata.description;
 const canonicalUrl = metadata.canonical ? `${metadata.canonical}${Astro.url.pathname}` : '';
 
-const ogImageUrl = metadata.ogImage;
+const ogImageUrl =
+  metadata.ogImage || (metadata.canonical ? `${metadata.canonical}/assets/hero.webp` : '');
 const alternates =
   metadata.indexable && !noindex && pagePath(Astro.url.pathname) === '/' ? alternatePages('/') : [];
 ---
@@ -34,6 +35,8 @@ const alternates =
   )
 }
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />

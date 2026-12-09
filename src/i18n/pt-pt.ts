@@ -60,7 +60,7 @@ Conhecer a minha abordagem
     .split('\n'),
   about: `
 Um percurso dedicado ao estudo da mente, do comportamento humano e dos caminhos de transformação.
-Sou Janaína Hollanda, pós-graduada em Neurociências, Terapia Cognitivo-Comportamental e Terapia Transpessoal. Tenho também uma pós-graduação em Logoterapia pelo Instituto Português de Logoterapia, em Lisboa, e formação em Constelações Familiares.
+Sou Janaina Raid, pós-graduada em Neurociências, Terapia Cognitivo-Comportamental e Terapia Transpessoal. Tenho também uma pós-graduação em Logoterapia pelo Instituto Português de Logoterapia, em Lisboa, e formação em Constelações Familiares.
 Ao longo do meu percurso, compreendi que cuidar da saúde mental vai além da procura do alívio dos sintomas.
 É preciso olhar para a pessoa como um todo: a sua história, os seus vínculos, pensamentos, emoções, valores e a forma como aprendeu a ocupar o seu próprio lugar na vida.
 Uma transformação consistente não acontece apenas quando compreendemos racionalmente aquilo que vivemos. Acontece quando conseguimos integrar consciência, emoção, história, escolhas e significado.
@@ -147,10 +147,10 @@ Aceitar
 Idioma
 Informações de contacto em breve.
 Olá, gostaria de marcar uma conversa inicial.
-Informações de privacidade do site de Janaína Hollanda.
-Informações sobre cookies do site de Janaína Hollanda.
-Janaína Hollanda | Acompanhamento terapêutico e desenvolvimento pessoal
-Um espaço reservado de escuta, acompanhamento terapêutico e desenvolvimento pessoal. Conheça as consultas individuais, as constelações familiares e os workshops.
+Informações de privacidade do site de Janaina Raid.
+Informações sobre cookies do site de Janaina Raid.
+Janaina Raid | Acompanhamento terapêutico e desenvolvimento pessoal
+Um espaço de acolhimento, escuta e desenvolvimento pessoal. Conheça o acompanhamento terapêutico de Janaina Raid e marque uma conversa inicial.
 `
     .trim()
     .split('\n'),

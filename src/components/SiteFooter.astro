@@ -1,5 +1,6 @@
 ---
 import { translator } from '../i18n/translate';
+import { homepageTranslator } from '../i18n/homepage-copy';
 import Container from './ui/Container.astro';
 import NavLink from './NavLink.astro';
 import { siteConfig } from '../config/site.config';
@@ -7,7 +8,8 @@ import { isConfiguredValue } from '../utils/config-value';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const { navigation, primaryCta, whatsapp, footer } = siteConfig;
-const { t, href } = translator(Astro.url.pathname);
+const { locale, t, href } = translator(Astro.url.pathname);
+const c = homepageTranslator(locale);
 const homeLink = (anchor: string) => href(`/${anchor}`);
 const {
   professionalName,
@@ -33,8 +35,10 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
   <Container class="site-footer__inner">
     <div class="site-footer__grid">
       <div class="site-footer__column">
-        <h2 class="site-footer__heading">{t('Identificação')}</h2>
-        <p class="site-footer__identity-name">{professionalName}</p>
+        <a class="site-footer__brand" href={homeLink('#hero')} aria-label={professionalName}>
+          <img src="/assets/logo-lockup-light.svg" alt="" width="1746" height="475" />
+        </a>
+        <p class="site-footer__tagline">{c('tagline')}</p>
         {showTitle && <p class="site-footer__identity-title">{professionalTitle}</p>}
       </div>
 
@@ -170,13 +174,9 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
     color: var(--color-brand-primary);
   }
 
-  .site-footer__identity-name {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--font-size-h3);
-    font-weight: 600;
-    line-height: var(--line-height-heading);
-    color: var(--color-brand-primary);
+  .site-footer__tagline {
+    max-width: 22rem;
+    margin-top: 1.25rem;
   }
 
   .site-footer__identity-title {

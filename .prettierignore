@@ -8,3 +8,9 @@ docs
 README.md
 skills-lock.json
 AGENTS.md
+
+# Preserve the original uploaded brand and photo bytes.
+public/assets/
+public/favicon.svg
+public/favicon-32.png
+public/apple-touch-icon.png

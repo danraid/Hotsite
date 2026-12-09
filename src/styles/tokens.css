@@ -1,5 +1,5 @@
 /**
- * Design tokens — Janaína Hollanda hotsite
+ * Design tokens — Janaina Raid hotsite
  * Source: docs/inputs/brand-guidelines.md, design doc §11
  * HEX values are defined only in this file.
  */
@@ -8,23 +8,28 @@
   color-scheme: light;
 
   /* Palette */
-  --color-brand-primary: #3e4a36;
+  --color-brand-primary: #284a40;
   --color-background-primary: #f8f5ef;
-  --color-surface-warm: #e9e1d5;
-  --color-accent-gold: #c8a46a;
-  --color-accent-sage: #a6b29b;
-  --color-text-primary: #4d4d4d;
-  --color-text-muted: #b9b3a7;
+  --color-surface-warm: #fffdf9;
+  --color-surface-pale: #e8eee8;
+  --color-surface-sand: #f1eee6;
+  --color-line: #e0e3dc;
+  --color-footer: #203d34;
+  --color-on-footer: #e9efeb;
+  --color-accent-gold: #af7860;
+  --color-accent-sage: #647e71;
+  --color-text-primary: #29352f;
+  --color-text-muted: #69726c;
   --color-accent-petrol: #4b6a72;
 
   /* Interactive states (derived from brand primary) */
-  --color-brand-primary-hover: color-mix(in srgb, var(--color-brand-primary) 92%, black);
+  --color-brand-primary-hover: #386859;
   --color-brand-primary-active: color-mix(in srgb, var(--color-brand-primary) 88%, black);
   --color-on-brand-primary: var(--color-background-primary);
 
   /* Typography */
-  --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --font-size-h1: 2rem;
   --font-size-h2: 1.75rem;
@@ -42,7 +47,7 @@
 
   /* Layout */
   --container-padding-x: 1.25rem;
-  --header-height: 4.5rem;
+  --header-height: 5.5rem;
   --z-header: 100;
   --z-cookie-consent: 150;
   --z-mobile-nav: 200;

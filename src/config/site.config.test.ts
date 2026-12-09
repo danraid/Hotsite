@@ -43,14 +43,14 @@ describe('siteConfig.analytics', () => {
 
 describe('siteConfig.siteName', () => {
   it('fornece identidade tipográfica placeholder do header', () => {
-    expect(siteConfig.siteName).toBe('Janaína Hollanda');
+    expect(siteConfig.siteName).toBe('Janaina Raid');
   });
 });
 
 describe('siteConfig.metadata', () => {
   it('expõe title, description, canonical e ogImage configuráveis', () => {
     expect(siteConfig.metadata.title).toBe(
-      'Janaína Hollanda — Acompanhamento terapêutico e desenvolvimento pessoal',
+      'Janaina Raid | Acompanhamento terapêutico e desenvolvimento pessoal',
     );
     expect(siteConfig.metadata.description.length).toBeLessThanOrEqual(160);
     expect(siteConfig.metadata.canonical).toBe('');
@@ -58,8 +58,8 @@ describe('siteConfig.metadata', () => {
     expect(siteConfig.metadata.indexable).toBe(false);
   });
 
-  it('deriva description do copy de apoio do hero sem claims extras', () => {
-    expect(siteConfig.metadata.description.endsWith('…')).toBe(true);
+  it('usa a descrição do novo pacote sem claims extras', () => {
+    expect(siteConfig.metadata.description).toContain('Janaina Raid');
     expect(siteConfig.metadata.description).not.toContain('garantia');
     expect(siteConfig.metadata.description).not.toContain('cura');
   });
@@ -67,7 +67,7 @@ describe('siteConfig.metadata', () => {
 
 describe('siteConfig.footer', () => {
   it('expõe identificação profissional sem titulação inventada', () => {
-    expect(siteConfig.footer.professionalName).toBe('Janaína Hollanda');
+    expect(siteConfig.footer.professionalName).toBe('Janaina Raid');
     expect(siteConfig.footer.professionalTitle).toBe('');
   });
 
