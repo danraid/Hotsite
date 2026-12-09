@@ -73,9 +73,7 @@ const homeLink = (anchor: string) => (isHome ? anchor : href(`/${anchor}`));
   aria-label={t('Menu de navegação')}
   hidden
 >
-  <button type="button" class="mobile-nav-drawer__close" data-close-menu
-    >{t('Fechar menu')}</button
-  >
+  <button type="button" class="mobile-nav-drawer__close" data-close-menu>{t('Fechar menu')}</button>
   <nav class="mobile-nav-drawer__nav" aria-label={t('Principal')}>
     {
       navigation.map((item) => (

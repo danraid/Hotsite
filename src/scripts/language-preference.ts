@@ -65,9 +65,7 @@ export function initLanguagePreference(): void {
   if (preferred === defaultLocale) return;
 
   const suggestion = document.getElementById('language-suggestion');
-  const link = suggestion?.querySelector<HTMLElement>(
-    `[data-language-suggestion="${preferred}"]`,
-  );
+  const link = suggestion?.querySelector<HTMLElement>(`[data-language-suggestion="${preferred}"]`);
   if (!suggestion || !link) return;
   link.hidden = false;
   suggestion.hidden = false;

@@ -32,4 +32,6 @@ for (const [locale, path] of versions) {
   }
 }
 
-console.log('PASS: all four production-language pages, canonical URLs, hreflang, robots and sitemap');
+console.log(
+  'PASS: all four production-language pages, canonical URLs, hreflang, robots and sitemap',
+);

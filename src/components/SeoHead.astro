@@ -18,9 +18,7 @@ const canonicalUrl = metadata.canonical ? `${metadata.canonical}${Astro.url.path
 
 const ogImageUrl = metadata.ogImage;
 const alternates =
-  metadata.indexable && !noindex && pagePath(Astro.url.pathname) === '/'
-    ? alternatePages('/')
-    : [];
+  metadata.indexable && !noindex && pagePath(Astro.url.pathname) === '/' ? alternatePages('/') : [];
 ---
 
 <meta name="description" content={pageDescription} />
