@@ -14,6 +14,7 @@ const { primaryCta, whatsapp } = siteConfig;
 // #TODO-whatsapp-number — habilitar quando número verificado estiver na config
 const whatsappUrl = buildWhatsAppUrl(whatsapp);
 const whatsappDisabled = whatsappUrl === null;
+const bookingUnavailable = primaryCta.href === '/#cta-final';
 ---
 
 <Section id="cta-final" variant="emphasis" dataSectionId="cta-final" class="final-cta">
@@ -28,6 +29,7 @@ const whatsappDisabled = whatsappUrl === null;
         href={primaryCta.href}
         label={primaryCtaLabel}
         external={primaryCta.external}
+        disabled={bookingUnavailable}
         ctaLocation="cta-final"
         class="final-cta__button"
       />
@@ -41,6 +43,7 @@ const whatsappDisabled = whatsappUrl === null;
         class="final-cta__button"
       />
     </div>
+    {bookingUnavailable && <p>O agendamento online ainda não está disponível.</p>}
   </Container>
 </Section>
 

@@ -19,13 +19,14 @@ describe('homepage SEO metadata build output', () => {
 
     expect(head).toContain(`<title>${siteConfig.metadata.title}</title>`);
     expect(head).toContain(`name="description" content="${siteConfig.metadata.description}"`);
-    expect(head).toContain(`rel="canonical" href="${siteConfig.metadata.canonical}"`);
+    expect(head).not.toContain('rel="canonical"');
+    expect(head).toContain('name="robots" content="noindex"');
     expect(head).toContain(`property="og:title" content="${siteConfig.metadata.title}"`);
     expect(head).toContain(
       `property="og:description" content="${siteConfig.metadata.description}"`,
     );
-    expect(head).toContain('property="og:image" content="https://example.com/og-image.jpg"');
-    expect(head).toContain(`property="og:url" content="${siteConfig.metadata.canonical}"`);
+    expect(head).not.toContain('property="og:image"');
+    expect(head).not.toContain('property="og:url"');
     expect(head).toContain('property="og:locale" content="pt_BR"');
     expect(head).toContain('property="og:type" content="website"');
   });
@@ -33,12 +34,12 @@ describe('homepage SEO metadata build output', () => {
   it('expõe Twitter Card summary_large_image com title, description e image', () => {
     const head = readHead(readBuiltIndexHtml());
 
-    expect(head).toContain('name="twitter:card" content="summary_large_image"');
+    expect(head).toContain('name="twitter:card" content="summary"');
     expect(head).toContain(`name="twitter:title" content="${siteConfig.metadata.title}"`);
     expect(head).toContain(
       `name="twitter:description" content="${siteConfig.metadata.description}"`,
     );
-    expect(head).toContain('name="twitter:image" content="https://example.com/og-image.jpg"');
+    expect(head).not.toContain('name="twitter:image"');
   });
 
   it('referencia favicon sem emitir JSON-LD', () => {

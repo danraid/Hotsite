@@ -53,8 +53,9 @@ describe('siteConfig.metadata', () => {
       'Janaína Hollanda — Acompanhamento terapêutico e desenvolvimento pessoal',
     );
     expect(siteConfig.metadata.description.length).toBeLessThanOrEqual(160);
-    expect(siteConfig.metadata.canonical).toBe('https://example.com');
-    expect(siteConfig.metadata.ogImage).toBe('/og-image.jpg');
+    expect(siteConfig.metadata.canonical).toBe('');
+    expect(siteConfig.metadata.ogImage).toBe('');
+    expect(siteConfig.metadata.indexable).toBe(false);
   });
 
   it('deriva description do copy de apoio do hero sem claims extras', () => {
