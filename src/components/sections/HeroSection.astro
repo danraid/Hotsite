@@ -1,4 +1,5 @@
 ---
+import { translator } from '../../i18n/translate';
 import Container from '../ui/Container.astro';
 import PrimaryButton from '../ui/PrimaryButton.astro';
 import Prose from '../ui/Prose.astro';
@@ -8,28 +9,29 @@ import { siteConfig } from '../../config/site.config';
 import { heroContent } from '../../content/hero';
 
 const { primaryCta } = siteConfig;
+const { t, href } = translator(Astro.url.pathname);
 ---
 
 <Section id="hero" dataSectionId="hero">
   <Container class="hero__container">
     <div class="hero__content">
-      <h1 id="hero-title" class="hero__headline">{heroContent.headline}</h1>
+      <h1 id="hero-title" class="hero__headline">{t(heroContent.headline)}</h1>
 
       <Prose class="hero__prose">
-        <p>{heroContent.supportingCopy}</p>
+        <p>{t(heroContent.supportingCopy)}</p>
       </Prose>
 
       <div class="hero__ctas">
         <PrimaryButton
-          href={primaryCta.href}
-          label={heroContent.primaryCtaLabel}
+          href={href(primaryCta.href)}
+          label={t(heroContent.primaryCtaLabel)}
           external={primaryCta.external}
           ctaLocation="hero"
           class="hero__cta"
         />
         <SecondaryButton
-          href={heroContent.secondaryCtaHref}
-          label={heroContent.secondaryCtaLabel}
+          href={href(heroContent.secondaryCtaHref)}
+          label={t(heroContent.secondaryCtaLabel)}
           ctaLocation="hero"
           class="hero__cta"
         />

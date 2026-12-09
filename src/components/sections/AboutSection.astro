@@ -1,4 +1,5 @@
 ---
+import { translator } from '../../i18n/translate';
 import Container from '../ui/Container.astro';
 import Prose from '../ui/Prose.astro';
 import Section from '../ui/Section.astro';
@@ -7,21 +8,22 @@ import { sobreContent } from '../../content/sobre';
 
 const { heading, paragraphs, ctaLabel, ctaHref, portrait } = sobreContent;
 const hasPortrait = portrait !== null;
+const { t, href } = translator(Astro.url.pathname);
 ---
 
 <Section id="sobre" dataSectionId="sobre">
   <Container class:list={['about__container', { 'about__container--with-portrait': hasPortrait }]}>
     <div class="about__content">
-      <h2 id="sobre-title" class="about__heading">{heading}</h2>
+      <h2 id="sobre-title" class="about__heading">{t(heading)}</h2>
 
       <Prose class="about__prose">
-        {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {paragraphs.map((paragraph) => <p>{t(paragraph)}</p>)}
       </Prose>
 
       <div class="about__cta">
         <SecondaryButton
-          href={ctaHref === '#sobre' ? '#como-funciona' : ctaHref}
-          label={ctaHref === '#sobre' ? 'Entender como funciona' : ctaLabel}
+          href={href(ctaHref === '#sobre' ? '#como-funciona' : ctaHref)}
+          label={t(ctaHref === '#sobre' ? 'Entender como funciona' : ctaLabel)}
           ctaLocation="sobre"
         />
       </div>

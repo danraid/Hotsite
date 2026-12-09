@@ -1,4 +1,5 @@
 ---
+import { translator } from '../../i18n/translate';
 import Container from '../ui/Container.astro';
 import PrimaryButton from '../ui/PrimaryButton.astro';
 import Prose from '../ui/Prose.astro';
@@ -15,27 +16,28 @@ const { primaryCta, whatsapp } = siteConfig;
 const whatsappUrl = buildWhatsAppUrl(whatsapp);
 const whatsappDisabled = whatsappUrl === null;
 const bookingUnavailable = primaryCta.href === '/#cta-final';
+const { t, href } = translator(Astro.url.pathname);
 ---
 
 <Section id="cta-final" variant="emphasis" dataSectionId="cta-final" class="final-cta">
   <Container class="final-cta__container">
-    <h2 id="cta-final-title">Vamos conversar?</h2>
+    <h2 id="cta-final-title">{t('Vamos conversar?')}</h2>
     <Prose class="final-cta__prose">
-      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {paragraphs.map((paragraph) => <p>{t(paragraph)}</p>)}
     </Prose>
 
     <div class="final-cta__actions">
       <PrimaryButton
-        href={primaryCta.href}
-        label={primaryCtaLabel}
+        href={href(primaryCta.href)}
+        label={t(primaryCtaLabel)}
         external={primaryCta.external}
         disabled={bookingUnavailable}
         ctaLocation="cta-final"
         class="final-cta__button"
       />
       <SecondaryButton
-        href={whatsappUrl ?? '#'}
-        label={secondaryCtaLabel}
+        href={href(whatsappUrl ?? '#')}
+        label={t(secondaryCtaLabel)}
         external={!whatsappDisabled}
         disabled={whatsappDisabled}
         ctaLocation="cta-final"
@@ -43,7 +45,7 @@ const bookingUnavailable = primaryCta.href === '/#cta-final';
         class="final-cta__button"
       />
     </div>
-    {bookingUnavailable && <p>O agendamento online ainda não está disponível.</p>}
+    {bookingUnavailable && <p>{t('O agendamento online ainda não está disponível.')}</p>}
   </Container>
 </Section>
 

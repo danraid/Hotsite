@@ -1,4 +1,5 @@
 ---
+import { translator } from '../../i18n/translate';
 import ProcessSteps from '../ProcessSteps.astro';
 import Container from '../ui/Container.astro';
 import PrimaryButton from '../ui/PrimaryButton.astro';
@@ -8,18 +9,19 @@ import { comoFuncionaContent } from '../../content/como-funciona';
 
 const { heading, steps, primaryCtaLabel } = comoFuncionaContent;
 const { primaryCta } = siteConfig;
+const { t, href } = translator(Astro.url.pathname);
 ---
 
 <Section id="como-funciona" dataSectionId="como-funciona">
   <Container class="how-it-works__container">
-    <h2 id="como-funciona-title" class="how-it-works__heading">{heading}</h2>
+    <h2 id="como-funciona-title" class="how-it-works__heading">{t(heading)}</h2>
 
-    <ProcessSteps steps={steps} class="how-it-works__steps" />
+    <ProcessSteps steps={steps.map(t)} class="how-it-works__steps" />
 
     <div class="how-it-works__cta">
       <PrimaryButton
-        href={primaryCta.href}
-        label={primaryCtaLabel}
+        href={href(primaryCta.href)}
+        label={t(primaryCtaLabel)}
         external={primaryCta.external}
         ctaLocation="como-funciona"
         class="how-it-works__cta-button"

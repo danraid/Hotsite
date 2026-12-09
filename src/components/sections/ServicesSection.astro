@@ -1,15 +1,17 @@
 ---
+import { translator } from '../../i18n/translate';
 import ServiceCard from '../ServiceCard.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import { atendimentosContent } from '../../content/atendimentos';
 
 const { heading, services } = atendimentosContent;
+const { t } = translator(Astro.url.pathname);
 ---
 
 <Section id="atendimentos" dataSectionId="atendimentos">
   <Container class="services__container">
-    <h2 id="atendimentos-title" class="services__heading">{heading}</h2>
+    <h2 id="atendimentos-title" class="services__heading">{t(heading)}</h2>
 
     <div class="services__grid">
       {
