@@ -47,7 +47,7 @@
 
   /* Layout */
   --container-padding-x: 1.25rem;
-  --header-height: 5.5rem;
+  --header-height: 5rem;
   --z-header: 100;
   --z-cookie-consent: 150;
   --z-mobile-nav: 200;

@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const origin = process.env.SMOKE_TEST_URL || 'http://127.0.0.1:4321';
+const browser = await chromium.launch({ headless: true });
+const routes = ['/', '/pt-pt/', '/en/', '/es/'];
+const widths = [320, 390, 768, 960, 1024, 1280, 1440, 1920];
+
+try {
+  for (const route of routes) {
+    for (const width of widths) {
+      const page = await browser.newPage({
+        viewport: { width, height: 900 },
+        reducedMotion: 'reduce',
+        locale: 'pt-BR',
+      });
+      const name = `${route} @ ${width}px`;
+      try {
+        const response = await page.goto(origin + route);
+        assert.equal(response?.status(), 200, name);
+        await page.locator('#hero-title').waitFor();
+        const layout = await page.evaluate(() => {
+          const rect = (selector) => {
+            const element = document.querySelector(selector);
+            const bounds = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            return {
+              left: bounds.left,
+              right: bounds.right,
+              top: bounds.top,
+              bottom: bounds.bottom,
+              width: bounds.width,
+              height: bounds.height,
+              display: style.display,
+              background: style.backgroundColor,
+              color: style.color,
+            };
+          };
+          const heading = document.querySelector('#hero-title');
+          const range = document.createRange();
+          range.selectNodeContents(heading);
+          const lines = [...range.getClientRects()].map((line) => ({
+            left: line.left,
+            right: line.right,
+            top: line.top,
+            bottom: line.bottom,
+          }));
+          return {
+            header: rect('.site-header'),
+            logo: rect('.site-header__brand'),
+            nav: rect('.site-header__nav'),
+            actions: rect('.site-header__actions'),
+            footer: rect('.site-footer'),
+            tagline: rect('.site-footer__tagline'),
+            copy: rect('.hero__copy'),
+            photo: rect('.hero__media img'),
+            lines,
+            scrollWidth: document.documentElement.scrollWidth,
+          };
+        });
+
+        assert.equal(layout.header.background, 'rgb(40, 74, 64)', `header palette: ${name}`);
+        assert.equal(layout.footer.background, 'rgb(32, 61, 52)', `footer palette: ${name}`);
+        assert.equal(layout.tagline.color, 'rgb(233, 239, 235)', `footer contrast: ${name}`);
+        assert.ok(layout.header.height <= 90, `header height: ${name}`);
+        assert.ok(layout.logo.right <= layout.actions.left + 1, `header overlap: ${name}`);
+        assert.ok(layout.actions.right <= width + 1, `actions overflow: ${name}`);
+
+        if (width >= 1280) {
+          assert.notEqual(layout.nav.display, 'none', `desktop nav: ${name}`);
+          assert.ok(layout.logo.right <= layout.nav.left + 1, `logo/nav overlap: ${name}`);
+          assert.ok(layout.nav.right <= layout.actions.left + 1, `nav/actions overlap: ${name}`);
+        } else {
+          assert.equal(layout.nav.display, 'none', `compact nav: ${name}`);
+        }
+
+        for (const line of layout.lines) {
+          assert.ok(line.left >= layout.copy.left - 1, `heading left: ${name}`);
+          assert.ok(line.right <= layout.copy.right + 1, `heading right: ${name}`);
+        }
+
+        if (width >= 960) {
+          assert.ok(layout.copy.right <= layout.photo.left + 1, `hero overlap: ${name}`);
+        } else {
+          assert.ok(layout.copy.bottom <= layout.photo.top + 1, `hero stack: ${name}`);
+        }
+
+        assert.ok(layout.scrollWidth <= width + 1, `horizontal overflow: ${name}`);
+        console.log(`PASS: ${name}`);
+      } finally {
+        await page.close();
+      }
+    }
+  }
+} finally {
+  await browser.close();
+}

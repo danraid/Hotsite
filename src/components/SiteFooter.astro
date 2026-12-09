@@ -140,10 +140,10 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
   </Container>
 </footer>
 
-<style>
+<style is:global>
   .site-footer {
-    background-color: var(--color-surface-warm);
-    color: var(--color-text-primary);
+    background-color: var(--color-footer);
+    color: var(--color-on-footer);
     padding-block: 3rem;
   }
 
@@ -171,7 +171,17 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
     line-height: var(--line-height-heading);
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--color-brand-primary);
+    color: var(--color-on-footer);
+  }
+
+  .site-footer__brand {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .site-footer__brand img {
+    width: min(100%, 18rem);
+    height: auto;
   }
 
   .site-footer__tagline {
@@ -183,11 +193,11 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
     margin: 0.375rem 0 0;
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
-    color: var(--color-text-primary);
+    color: var(--color-on-footer);
   }
 
-  .site-footer__link-list,
-  .site-footer__contact-list {
+  .site-footer .site-footer__link-list,
+  .site-footer .site-footer__contact-list {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -205,28 +215,27 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
     gap: 0.5rem;
   }
 
-  .site-footer__link,
-  .site-footer__booking-link {
+  .site-footer .site-footer__link,
+  .site-footer .site-footer__booking-link {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
-    color: var(--color-text-primary);
+    color: var(--color-on-footer);
     text-decoration: none;
     touch-action: manipulation;
   }
 
-  .site-footer__link:hover,
-  .site-footer__booking-link:hover {
-    color: var(--color-brand-primary);
+  .site-footer .site-footer__link:hover,
+  .site-footer .site-footer__booking-link:hover {
+    color: var(--color-on-footer);
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
 
-  .site-footer__link:focus-visible,
-  .site-footer__booking-link:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  .site-footer a:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-on-footer);
     outline-offset: 2px;
     border-radius: 0.25rem;
   }
@@ -234,10 +243,10 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
   .site-footer__region {
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
-    color: var(--color-text-primary);
+    color: var(--color-on-footer);
   }
 
-  .site-footer :global(.site-footer__link.nav-link) {
+  .site-footer .site-footer__link.nav-link {
     min-height: 2.75rem;
     padding-inline: 0;
   }
@@ -256,14 +265,14 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
 
   .site-footer__booking-link {
     font-weight: 500;
-    color: var(--color-brand-primary);
+    color: var(--color-on-footer);
   }
 
   .site-footer__notice {
     margin: 0;
     font-size: var(--font-size-small);
     line-height: var(--line-height-body);
-    color: var(--color-text-primary);
+    color: var(--color-on-footer);
     text-wrap: pretty;
   }
 
@@ -274,7 +283,7 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
 
     .site-footer__grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
       gap: 2rem;
     }
   }
