@@ -28,6 +28,15 @@ jobs:
         run: npm ci
 
       - name: Build Application
+        env:
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+          PUBLIC_INDEXABLE: ${{ github.ref == 'refs/heads/main' && vars.PUBLIC_INDEXABLE || 'false' }}
+          PUBLIC_OG_IMAGE_URL: ${{ vars.PUBLIC_OG_IMAGE_URL }}
+          PUBLIC_BOOKING_URL: ${{ vars.PUBLIC_BOOKING_URL }}
+          PUBLIC_WHATSAPP_NUMBER: ${{ vars.PUBLIC_WHATSAPP_NUMBER }}
+          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
+          PUBLIC_CONTACT_PHONE: ${{ vars.PUBLIC_CONTACT_PHONE }}
+          PUBLIC_WORKSHOPS_URL: ${{ vars.PUBLIC_WORKSHOPS_URL }}
         run: npm run build
 
       - name: Define Target Directory

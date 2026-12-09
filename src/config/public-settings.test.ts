@@ -44,11 +44,9 @@ describe('public settings', () => {
   });
 
   it('não aceita domínio com caminho ou credenciais', () => {
-    expect(resolvePublicSettings({ PUBLIC_SITE_URL: 'https://example.pt/path' }).canonical).toBe(
-      '',
-    );
-    expect(resolvePublicSettings({ PUBLIC_SITE_URL: 'https://x:y@example.pt' }).canonical).toBe(
-      '',
-    );
+    const path = resolvePublicSettings({ PUBLIC_SITE_URL: 'https://example.pt/path' });
+    const credentials = resolvePublicSettings({ PUBLIC_SITE_URL: 'https://x:y@example.pt' });
+    expect(path.canonical).toBe('');
+    expect(credentials.canonical).toBe('');
   });
 });
