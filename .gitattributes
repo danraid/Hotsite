@@ -1,0 +1,6 @@
+# Preserve exact binary/brand assets from the user-provided ZIP, including SVG bytes.
+public/assets/*.webp binary
+public/assets/*.svg binary
+public/favicon.svg binary
+public/favicon-32.png binary
+public/apple-touch-icon.png binary

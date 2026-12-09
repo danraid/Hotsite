@@ -1,5 +1,5 @@
 /**
- * Central site configuration — Janaína Hollanda hotsite
+ * Central site configuration — Janaina Raid hotsite
  *
  * Configure verified public destinations at build time (see .env.example).
  * CTAs, contact details, and metadata must be verified with the client.
@@ -22,8 +22,6 @@
  * Use `primaryCta` for all “Agendar” buttons (header, hero, como-funciona, cta-final, footer).
  */
 
-import { heroContent } from '../content/hero';
-import { truncateMetaDescription } from '../utils/truncate-meta-description';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { resolvePublicSettings } from './public-settings';
 
@@ -112,7 +110,7 @@ const bookingHref =
   (settings.contactEmail ? `mailto:${settings.contactEmail}` : '/#cta-final');
 
 export const siteConfig: SiteConfig = {
-  siteName: 'Janaína Hollanda',
+  siteName: 'Janaina Raid',
   workshopsUrl: settings.workshopsUrl,
 
   // Confirm all configured destinations before publishing.
@@ -143,8 +141,9 @@ export const siteConfig: SiteConfig = {
   },
 
   metadata: {
-    title: 'Janaína Hollanda — Acompanhamento terapêutico e desenvolvimento pessoal',
-    description: truncateMetaDescription(heroContent.supportingCopy),
+    title: 'Janaina Raid | Acompanhamento terapêutico e desenvolvimento pessoal',
+    description:
+      'Um espaço de acolhimento, escuta e desenvolvimento pessoal. Conheça o acompanhamento terapêutico de Janaina Raid e agende uma conversa inicial.',
     canonical: settings.canonical,
     ogImage: settings.ogImage,
     indexable: settings.indexable,
@@ -159,7 +158,7 @@ export const siteConfig: SiteConfig = {
   ],
 
   footer: {
-    professionalName: 'Janaína Hollanda',
+    professionalName: 'Janaina Raid',
     // OPEN — não preencher sem verificação
     professionalTitle: '',
     email: settings.contactEmail,

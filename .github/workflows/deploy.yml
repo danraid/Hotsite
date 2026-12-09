@@ -1,15 +1,12 @@
-name: Deploy to VPS
+name: Deploy to VPS (manual fallback)
 
 on:
-  push:
-    branches:
-      - main
-      - develop
-      - spec-010-footer-legal
+  workflow_dispatch:
 
 jobs:
   deploy:
     name: Build and Deploy
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/spec-010-footer-legal'
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}

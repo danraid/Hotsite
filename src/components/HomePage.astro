@@ -1,26 +1,283 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContextSection from './sections/ContextSection.astro';
-import HeroSection from './sections/HeroSection.astro';
-import HowICanHelpSection from './sections/HowICanHelpSection.astro';
-import ApproachSection from './sections/ApproachSection.astro';
-import AboutSection from './sections/AboutSection.astro';
-import ServicesSection from './sections/ServicesSection.astro';
-import TransitionSection from './sections/TransitionSection.astro';
-import HowItWorksSection from './sections/HowItWorksSection.astro';
-import FinalCtaSection from './sections/FinalCtaSection.astro';
+import Container from './ui/Container.astro';
+import Section from './ui/Section.astro';
+import PrimaryButton from './ui/PrimaryButton.astro';
+import SecondaryButton from './ui/SecondaryButton.astro';
+import { siteConfig } from '../config/site.config';
+import { translator } from '../i18n/translate';
+import { homepageTranslator, type HomepageKey } from '../i18n/homepage-copy';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+
+const { locale, t, href } = translator(Astro.url.pathname);
+const c = homepageTranslator(locale);
+const { primaryCta, whatsapp, workshopsUrl } = siteConfig;
+const bookingAvailable = primaryCta.href !== '/#cta-final';
+const whatsappUrl = buildWhatsAppUrl(whatsapp);
+const topics: HomepageKey[] = [
+  'topic1',
+  'topic2',
+  'topic3',
+  'topic4',
+  'topic5',
+  'topic6',
+  'topic7',
+  'topic8',
+  'topic9',
+];
+const services = [
+  {
+    id: 'atendimento-individual',
+    title: 'service1',
+    copy: 'service1Copy',
+    alt: 'service1Alt',
+    message: 'service1Message',
+    src: '/assets/retrato.webp',
+    width: 653,
+    height: 1450,
+  },
+  {
+    id: 'constelacao-familiar',
+    title: 'service2',
+    copy: 'service2Copy',
+    alt: 'service2Alt',
+    message: 'service2Message',
+    src: '/assets/trajetoria.webp',
+    width: 800,
+    height: 600,
+  },
+  {
+    id: 'vivencias',
+    title: 'service3',
+    copy: 'service3Copy',
+    alt: 'service3Alt',
+    message: 'service3Message',
+    src: '/assets/vivencias.webp',
+    width: 800,
+    height: 360,
+  },
+] as const;
+const pillars = [
+  ['pillar1', 'pillar1Copy'],
+  ['pillar2', 'pillar2Copy'],
+  ['pillar3', 'pillar3Copy'],
+  ['pillar4', 'pillar4Copy'],
+] as const;
+const steps = [
+  ['step1', 'step1Copy'],
+  ['step2', 'step2Copy'],
+  ['step3', 'step3Copy'],
+] as const;
+
+function serviceHref(service: (typeof services)[number]) {
+  const destination =
+    (service.id === 'vivencias' ? workshopsUrl : undefined) ||
+    buildWhatsAppUrl({ ...whatsapp, prefillMessage: c(service.message) }) ||
+    primaryCta.href;
+  return href(destination);
+}
 ---
 
-<BaseLayout>
-  <main id="main">
-    <HeroSection />
-    <ContextSection />
-    <HowICanHelpSection />
-    <ApproachSection />
-    <AboutSection />
-    <ServicesSection />
-    <TransitionSection />
-    <HowItWorksSection />
-    <FinalCtaSection />
+<BaseLayout description={c('metaDescription')}>
+  <main id="main" class="homepage">
+    <Section id="hero" dataSectionId="hero" class="hero">
+      <Container class="hero__container">
+        <div id="inicio" class="hero__copy">
+          <p class="hero__name">{siteConfig.siteName}</p>
+          <h1 id="hero-title" class="hero__headline">{c('heroTitle')}</h1>
+          <p class="hero__support">{c('heroSupport')}</p>
+          <p class="hero__modality">{c('modality')}</p>
+          <div class="hero__ctas">
+            <PrimaryButton
+              href={href(primaryCta.href)}
+              label={c('booking')}
+              external={primaryCta.external}
+              ctaLocation="hero"
+            />
+          </div>
+        </div>
+        <div class="hero__media">
+          <img
+            src="/assets/hero.webp"
+            alt={c('heroAlt')}
+            width="1050"
+            height="1050"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </Container>
+    </Section>
+
+    <Section id="como-posso-ajudar" dataSectionId="como-posso-ajudar" class="themes">
+      <Container>
+        <div id="temas" class="section-intro">
+          <p class="eyebrow">{c('themesEyebrow')}</p>
+          <h2 id="como-posso-ajudar-title">{c('themesTitle')}</h2>
+          <p>{c('themesIntro')}</p>
+        </div>
+        <ul class="themes__chips">
+          {topics.map((topic) => <li>{c(topic)}</li>)}
+        </ul>
+        <p class="section-note">{c('themesNote')}</p>
+      </Container>
+    </Section>
+
+    <Section id="sobre" dataSectionId="sobre" class="about">
+      <Container class="about__grid">
+        <img
+          src="/assets/sobre.webp"
+          alt={c('aboutAlt')}
+          width="1050"
+          height="1408"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <p class="eyebrow">{c('aboutEyebrow')}</p>
+          <h2 id="sobre-title">{c('aboutTitle')}</h2>
+          <p>{c('about1')}</p>
+          <p>{c('about2')}</p>
+          <p>{c('about3')}</p>
+          <SecondaryButton href="#como-funciona" label={c('aboutCta')} ctaLocation="sobre" />
+        </div>
+      </Container>
+    </Section>
+
+    <Section id="atendimentos" dataSectionId="atendimentos" class="services">
+      <Container>
+        <div class="section-intro">
+          <p class="eyebrow">{c('servicesEyebrow')}</p>
+          <h2 id="atendimentos-title">{c('servicesTitle')}</h2>
+          <p>{c('servicesIntro')}</p>
+        </div>
+        <div class="services__grid">
+          {
+            services.map((service) => {
+              const destination = serviceHref(service);
+              return (
+                <article
+                  id={service.id}
+                  class="service-card"
+                  data-service-name={c(service.title)}
+                  aria-labelledby={`${service.id}-title`}
+                >
+                  <img
+                    src={service.src}
+                    alt={c(service.alt)}
+                    width={service.width}
+                    height={service.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="service-card__body">
+                    <h3 id={`${service.id}-title`}>{c(service.title)}</h3>
+                    <p>{c(service.copy)}</p>
+                    <SecondaryButton
+                      href={destination}
+                      label={c('more')}
+                      external={destination.startsWith('https://')}
+                      ctaLocation={`atendimentos-${service.id}`}
+                      ctaType={destination.startsWith('https://wa.me/') ? 'whatsapp' : undefined}
+                    />
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+      </Container>
+    </Section>
+
+    <Section id="abordagem" dataSectionId="abordagem" class="approach">
+      <Container class="approach__grid">
+        <div>
+          <p class="eyebrow">{c('approachEyebrow')}</p>
+          <h2 id="abordagem-title">{c('approachTitle')}</h2>
+          <p>{c('approach1')}</p>
+          <p>{c('approach2')}</p>
+          <div class="approach__pillars">
+            {
+              pillars.map(([title, description]) => (
+                <div>
+                  <h3>{c(title)}</h3>
+                  <p>{c(description)}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <img
+          src="/assets/natureza.webp"
+          alt={c('approachAlt')}
+          width="1050"
+          height="700"
+          loading="lazy"
+          decoding="async"
+        />
+      </Container>
+    </Section>
+
+    <Section id="como-funciona" dataSectionId="como-funciona" class="how">
+      <Container>
+        <div class="section-intro">
+          <p class="eyebrow">{c('processEyebrow')}</p>
+          <h2 id="como-funciona-title">{c('processTitle')}</h2>
+          <p>{c('processIntro')}</p>
+        </div>
+        <ol class="process-steps">
+          {
+            steps.map(([title, description], index) => (
+              <li>
+                <span class="process-steps__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3>{c(title)}</h3>
+                <p>{c(description)}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="section-note">{c('processNote')}</p>
+      </Container>
+    </Section>
+
+    <Section id="cta-final" dataSectionId="cta-final" class="contact">
+      <Container class="contact__inner">
+        <p class="eyebrow">{c('contactEyebrow')}</p>
+        <h2 id="cta-final-title">{c('contactTitle')}</h2>
+        <p>{c('contactCopy')}</p>
+        <p>{c('modality')}</p>
+        <PrimaryButton
+          href={href(whatsappUrl ?? primaryCta.href)}
+          label={c(whatsappUrl ? 'whatsapp' : 'booking')}
+          external={Boolean(whatsappUrl) || primaryCta.external}
+          disabled={!bookingAvailable && !whatsappUrl}
+          ctaLocation="cta-final"
+        />
+        {
+          !bookingAvailable && !whatsappUrl && (
+            <p>{t('O agendamento online ainda não está disponível.')}</p>
+          )
+        }
+        <p class="section-note">{c('contactNote')}</p>
+      </Container>
+    </Section>
   </main>
+
+  {
+    whatsappUrl && (
+      <a
+        class="float-wa"
+        href={href(whatsappUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={c('whatsapp')}
+        data-cta-location="float"
+        data-cta-type="whatsapp"
+      >
+        <span aria-hidden="true">✆</span>
+      </a>
+    )
+  }
 </BaseLayout>
