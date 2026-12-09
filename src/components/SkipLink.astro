@@ -1,8 +1,11 @@
 ---
+import { translator } from '../i18n/translate';
+
+const { t } = translator(Astro.url.pathname);
 
 ---
 
-<a href="#main" class="skip-link">Ir para o conteúdo</a>
+<a href="#main" class="skip-link">{t('Ir para o conteúdo')}</a>
 
 <style>
   .skip-link {

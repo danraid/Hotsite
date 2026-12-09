@@ -1,9 +1,11 @@
 ---
+import { translator } from '../i18n/translate';
 import { siteConfig } from '../config/site.config';
 import { shouldRenderCookieConsent } from '../lib/analytics';
 
 const { analytics, footer } = siteConfig;
 const showBanner = shouldRenderCookieConsent(analytics);
+const { t, href } = translator(Astro.url.pathname);
 ---
 
 {
@@ -12,15 +14,15 @@ const showBanner = shouldRenderCookieConsent(analytics);
       id="cookie-consent"
       class="cookie-consent"
       role="region"
-      aria-label="Consentimento de cookies"
+      aria-label={t('Consentimento de cookies')}
       aria-live="polite"
       hidden
     >
       <div class="cookie-consent__inner">
         <p class="cookie-consent__text">
-          Este site usa cookies de análise para melhorar a experiência.{' '}
-          <a href={footer.privacyPolicyPath} class="cookie-consent__link">
-            Política de privacidade
+          {t('Este site usa cookies de análise para melhorar a experiência.')}{' '}
+          <a href={href(footer.privacyPolicyPath)} class="cookie-consent__link">
+            {t('Política de privacidade')}
           </a>
         </p>
         <div class="cookie-consent__actions">
@@ -29,14 +31,14 @@ const showBanner = shouldRenderCookieConsent(analytics);
             class="cookie-consent__btn cookie-consent__btn--secondary"
             data-consent="rejected"
           >
-            Recusar
+            {t('Recusar')}
           </button>
           <button
             type="button"
             class="cookie-consent__btn cookie-consent__btn--primary"
             data-consent="accepted"
           >
-            Aceitar
+            {t('Aceitar')}
           </button>
         </div>
       </div>

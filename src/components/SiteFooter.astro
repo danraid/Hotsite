@@ -1,4 +1,5 @@
 ---
+import { translator } from '../i18n/translate';
 import Container from './ui/Container.astro';
 import NavLink from './NavLink.astro';
 import { siteConfig } from '../config/site.config';
@@ -6,7 +7,8 @@ import { isConfiguredValue } from '../utils/config-value';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const { navigation, primaryCta, whatsapp, footer } = siteConfig;
-const homeLink = (href: string) => (Astro.url.pathname === '/' ? href : `/${href}`);
+const { t, href } = translator(Astro.url.pathname);
+const homeLink = (anchor: string) => href(`/${anchor}`);
 const {
   professionalName,
   professionalTitle,
@@ -31,20 +33,20 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
   <Container class="site-footer__inner">
     <div class="site-footer__grid">
       <div class="site-footer__column">
-        <h2 class="site-footer__heading">Identificação</h2>
+        <h2 class="site-footer__heading">{t('Identificação')}</h2>
         <p class="site-footer__identity-name">{professionalName}</p>
         {showTitle && <p class="site-footer__identity-title">{professionalTitle}</p>}
       </div>
 
-      <nav class="site-footer__column" aria-label="Navegação do rodapé">
-        <h2 class="site-footer__heading">Navegação</h2>
+      <nav class="site-footer__column" aria-label={t('Navegação do rodapé')}>
+        <h2 class="site-footer__heading">{t('Navegação')}</h2>
         <ul class="site-footer__link-list">
           {
             navigation.map((item) => (
               <li>
                 <NavLink
                   href={homeLink(item.href)}
-                  label={item.label}
+                  label={t(item.label)}
                   variant="inline"
                   class="site-footer__link"
                 />
@@ -54,17 +56,17 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
         </ul>
       </nav>
 
-      <nav class="site-footer__column" aria-label="Informações legais">
-        <h2 class="site-footer__heading">Legal</h2>
+      <nav class="site-footer__column" aria-label={t('Informações legais')}>
+        <h2 class="site-footer__heading">{t('Legal')}</h2>
         <ul class="site-footer__link-list">
           <li>
-            <a href={privacyPolicyPath} class="site-footer__link">Política de privacidade</a>
+            <a href={href(privacyPolicyPath)} class="site-footer__link">{t('Política de privacidade')}</a>
           </li>
           {
             showCookiesLink && (
               <li>
-                <a href={cookiesPolicyPath} class="site-footer__link">
-                  Política de cookies
+                <a href={href(cookiesPolicyPath ?? '/cookies')} class="site-footer__link">
+                  {t('Política de cookies')}
                 </a>
               </li>
             )
@@ -73,7 +75,7 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
       </nav>
 
       <div class="site-footer__column">
-        <h2 class="site-footer__heading">Contato</h2>
+        <h2 class="site-footer__heading">{t('Contato')}</h2>
         <ul class="site-footer__contact-list">
           {
             showEmail && (
@@ -97,7 +99,7 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
             whatsappUrl && (
               <li>
                 <a
-                  href={whatsappUrl}
+                  href={href(whatsappUrl)}
                   class="site-footer__link"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -117,17 +119,17 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
     <div class="site-footer__meta">
       <p class="site-footer__booking">
         <a
-          href={primaryCta.href}
+          href={href(primaryCta.href)}
           class="site-footer__booking-link"
           data-cta-location="footer"
           data-cta-type="text"
           {...primaryCtaProps}
         >
-          {primaryCta.label}
+          {t(primaryCta.label)}
         </a>
       </p>
 
-      <p class="site-footer__notice">{integratedCareNotice}</p>
+      <p class="site-footer__notice">{t(integratedCareNotice)}</p>
     </div>
   </Container>
 </footer>

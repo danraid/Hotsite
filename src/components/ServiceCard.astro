@@ -1,4 +1,5 @@
 ---
+import { translator } from '../i18n/translate';
 import Prose from './ui/Prose.astro';
 import SecondaryButton from './ui/SecondaryButton.astro';
 import { siteConfig } from '../config/site.config';
@@ -13,9 +14,10 @@ interface Props {
 }
 
 const { id, title, description, ctaLabel, ctaHref, serviceName } = Astro.props;
+const { t, href } = translator(Astro.url.pathname);
 const isSelfLink = ctaHref === `#${id}`;
-const destination = isSelfLink ? siteConfig.primaryCta.href : ctaHref;
-const actionLabel = isSelfLink ? `Consultar: ${title}` : ctaLabel;
+const destination = href(isSelfLink ? siteConfig.primaryCta.href : ctaHref);
+const actionLabel = isSelfLink ? `${t('Consultar:')} ${t(title)}` : t(ctaLabel);
 const isExternal = destination.startsWith('https://');
 ---
 
@@ -25,10 +27,10 @@ const isExternal = destination.startsWith('https://');
   data-service-name={serviceName}
   aria-labelledby={`${id}-title`}
 >
-  <h3 id={`${id}-title`} class="service-card__title">{title}</h3>
+  <h3 id={`${id}-title`} class="service-card__title">{t(title)}</h3>
 
   <Prose class="service-card__prose">
-    {description.map((paragraph) => <p>{paragraph}</p>)}
+    {description.map((paragraph) => <p>{t(paragraph)}</p>)}
   </Prose>
 
   <div class="service-card__cta">
