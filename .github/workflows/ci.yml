@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     name: Build & Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout Repository
@@ -61,13 +61,15 @@ jobs:
           node src/build/verify-localized-seo.mjs
 
       - name: Install Chromium layout test runtime
+        id: chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
-          npm install --no-save --package-lock=false playwright@1.58.2
-          npx playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/hotsite-browser"
+          npm install --prefix "$RUNNER_TEMP/hotsite-browser" --no-save --package-lock=false playwright@1.58.2
+          "$RUNNER_TEMP/hotsite-browser/node_modules/.bin/playwright" install --with-deps chromium
 
-      - name: Verify responsive layouts in Chromium
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - name: Verify responsive layouts and automatic icon motion in Chromium
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: |
           npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/hotsite-preview.log 2>&1 &
           preview_pid=$!
@@ -79,4 +81,4 @@ jobs:
             sleep 1
           done
           curl --fail --silent http://127.0.0.1:4321/ > /dev/null
-          node scripts/verify-responsive-layout.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/hotsite-browser/node_modules/playwright/index.mjs" node scripts/verify-responsive-layout.mjs

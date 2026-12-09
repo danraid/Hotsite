@@ -33,8 +33,11 @@
   letter-spacing: -0.025em;
 }
 
-.homepage .hero {
-  padding-block: 1.5rem 2rem;
+.homepage > section.hero {
+  padding-block: 2rem 3rem;
+  background:
+    radial-gradient(ellipse at 92% 20%, var(--color-surface-pale), transparent 60%),
+    var(--color-background-primary);
 }
 
 .hero__container,
@@ -51,7 +54,11 @@
 }
 
 .hero__name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin: 0;
+  letter-spacing: 0.025em;
   font-family: var(--font-heading);
   font-size: 1.35rem;
   color: var(--color-text-primary);
@@ -91,6 +98,11 @@
   width: min(100%, 27rem);
   min-width: 0;
   justify-self: center;
+  padding: 0.5rem;
+  border: 2px solid var(--color-accent-gold);
+  border-radius: 250px 250px 14px 14px;
+  background: var(--color-surface-warm);
+  box-shadow: var(--shadow-card);
 }
 
 .hero__media img {
@@ -104,17 +116,48 @@
   border-radius: 240px 240px 8px 8px;
 }
 
-.homepage .themes,
-.homepage .contact {
-  background: var(--color-surface-pale);
+.homepage > section.themes {
+  background:
+    radial-gradient(ellipse at 10% 12%, var(--color-surface-warm), transparent 60%),
+    var(--color-surface-pale);
 }
 
-.homepage .about {
+.homepage > section.about {
   background: var(--color-surface-warm);
 }
 
-.homepage .services {
+.homepage > section.services {
   background: var(--color-surface-sand);
+}
+
+.homepage > section.approach {
+  background: var(--color-surface-pale);
+}
+
+.homepage > section.how {
+  background: var(--color-surface-warm);
+}
+
+.homepage > section.contact {
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-footer));
+  color: var(--color-on-footer);
+  border-block-start: 3px solid var(--color-accent-gold);
+}
+
+.homepage .contact h2,
+.homepage .contact .section-note,
+.homepage .contact .eyebrow {
+  color: var(--color-on-footer);
+}
+
+.homepage .contact .btn--primary {
+  background: var(--color-background-primary);
+  color: var(--color-brand-primary);
+  border-color: var(--color-background-primary);
+}
+
+.homepage .contact .btn--primary:not([aria-disabled='true']):hover {
+  background: var(--color-surface-pale);
 }
 
 .section-intro {
@@ -151,10 +194,76 @@
 }
 
 .themes__chips li {
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--color-line);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 2px solid var(--surface-border);
+  border-radius: 1rem 1rem 1rem 0.2rem;
   background: var(--color-surface-warm);
   color: var(--color-brand-primary);
+  box-shadow: var(--shadow-card);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.themes__chips li:nth-child(3n + 2) {
+  background: var(--color-background-primary);
+}
+
+.feature-icon {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--color-accent-sage);
+  border-radius: 50%;
+  color: var(--color-brand-primary);
+  background: var(--color-surface-pale);
+}
+
+.feature-icon svg {
+  position: relative;
+  width: 1.65rem;
+  height: 1.65rem;
+  transform-origin: center;
+}
+
+.feature-icon::before {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--color-accent-gold);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+.hero__name .feature-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand-primary);
+}
+
+.service-card__body .feature-icon {
+  width: 3.75rem;
+  height: 3.75rem;
+  margin-block: -3.25rem 0.9rem;
+  border: 3px solid var(--color-surface-warm);
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.contact__inner > .feature-icon {
+  width: 4.25rem;
+  height: 4.25rem;
+  margin: 0 auto 1.5rem;
+  background: var(--color-surface-pale);
 }
 
 .about__grid img {
@@ -169,7 +278,8 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--surface-border);
+  border: 2px solid var(--surface-border);
+  border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
   background: var(--color-surface-warm);
   box-shadow: var(--shadow-card);
 }
@@ -210,11 +320,29 @@
   margin-top: 2rem;
 }
 
-.approach__pillars h3,
+.approach__pillar,
 .homepage .process-steps li {
-  margin: 0 0 0.35rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--surface-border);
+  min-width: 0;
+  padding: 1.35rem;
+  border: 2px solid var(--surface-border);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: var(--color-surface-warm);
+  box-shadow: var(--shadow-card);
+}
+
+.approach__pillar h3 {
+  margin: 0.85rem 0 0.35rem;
+}
+
+.process-steps__marker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.homepage .process-steps li {
+  border-top: 3px solid var(--color-accent-gold);
 }
 
 .approach__pillars p,
@@ -285,7 +413,7 @@ body a.btn {
 }
 
 @media (min-width: 768px) {
-  .homepage .hero {
+  .homepage > section.hero {
     padding-block: 4.5rem 5.5rem;
   }
 
@@ -323,6 +451,22 @@ body a.btn {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .feature-icon[data-icon-active] svg {
+    animation: icon-breathe 3.6s ease-in-out both;
+  }
+
+  .feature-icon[data-icon-active][data-icon-variant='sway'] svg {
+    animation-name: icon-sway;
+  }
+
+  .feature-icon[data-icon-active][data-icon-variant='turn'] svg {
+    animation-name: icon-turn;
+  }
+
+  .feature-icon[data-icon-active]::before {
+    animation: icon-ring 3.6s ease-out both;
+  }
+
   .hero__media {
     animation: photo-arrival 1.2s ease-out both;
   }
@@ -366,5 +510,72 @@ body a.btn {
 
   to {
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes icon-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  25%,
+  70% {
+    transform: translateY(-4px) scale(1.17);
+  }
+
+  48% {
+    transform: translateY(1px) scale(0.94);
+  }
+}
+
+@keyframes icon-sway {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+
+  25%,
+  75% {
+    transform: rotate(-15deg) scale(1.13);
+  }
+
+  50% {
+    transform: rotate(12deg) scale(1.06);
+  }
+}
+
+@keyframes icon-turn {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+
+  30% {
+    transform: rotate(25deg) scale(1.14);
+  }
+
+  65% {
+    transform: rotate(-20deg) scale(1.12);
+  }
+}
+
+@keyframes icon-ring {
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  20%,
+  78% {
+    opacity: 0.7;
+  }
+
+  48%,
+  95% {
+    opacity: 0;
+    transform: scale(1.23);
   }
 }

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const origin = process.env.SMOKE_TEST_URL || 'http://127.0.0.1:4321';
 const browser = await chromium.launch({ headless: true });
@@ -19,6 +19,7 @@ try {
         const response = await page.goto(origin + route);
         assert.equal(response?.status(), 200, name);
         await page.locator('#hero-title').waitFor();
+        assert.equal(await page.locator('[data-icon-motion]').count(), 21, `icons: ${name}`);
         const layout = await page.evaluate(() => {
           const rect = (selector) => {
             const element = document.querySelector(selector);
@@ -56,9 +57,12 @@ try {
             photo: rect('.hero__media img'),
             lines,
             scrollWidth: document.documentElement.scrollWidth,
+            iconAnimation: getComputedStyle(document.querySelector('.feature-icon svg'))
+              .animationName,
           };
         });
 
+        assert.equal(layout.iconAnimation, 'none', `reduced motion: ${name}`);
         assert.equal(layout.header.background, 'rgb(40, 74, 64)', `header palette: ${name}`);
         assert.equal(layout.footer.background, 'rgb(32, 61, 52)', `footer palette: ${name}`);
         assert.equal(layout.tagline.color, 'rgb(233, 239, 235)', `footer contrast: ${name}`);
@@ -91,6 +95,45 @@ try {
         await page.close();
       }
     }
+  }
+  const motionPage = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    reducedMotion: 'no-preference',
+    locale: 'pt-BR',
+  });
+  try {
+    await motionPage.goto(origin + '/');
+    const icons = motionPage.locator('[data-icon-motion]');
+    for (const index of [0, 1, 10, 13, 17, 20]) {
+      const icon = icons.nth(index);
+      await icon.scrollIntoViewIfNeeded();
+      await motionPage.waitForFunction(
+        (i) => {
+          const element = document.querySelectorAll('[data-icon-motion]')[i];
+          const svg = element.querySelector('svg');
+          return (
+            element.hasAttribute('data-icon-active') &&
+            svg.getAnimations().some((animation) => animation.playState === 'running')
+          );
+        },
+        index,
+        { timeout: 5000 },
+      );
+      const timing = await icon.locator('svg').evaluate((svg) => {
+        const style = getComputedStyle(svg);
+        return {
+          name: style.animationName,
+          iterations: style.animationIterationCount,
+          duration: parseFloat(style.animationDuration),
+        };
+      });
+      assert.match(timing.name, /^icon-(breathe|sway|turn)$/);
+      assert.equal(timing.iterations, '1');
+      assert.ok(timing.duration > 0 && timing.duration <= 5);
+      console.log(`PASS: automatic motion for icon ${index}, no hover`);
+    }
+  } finally {
+    await motionPage.close();
   }
 } finally {
   await browser.close();
