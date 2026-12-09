@@ -15,7 +15,7 @@ describe('index build output', () => {
     expect(html).toContain('id="sobre"');
     expect(html).toContain('data-section-id="sobre"');
     expect(html).toContain('Uma trajetória dedicada ao estudo da mente');
-    expect(html).toContain('Conhecer minha trajetória');
+    expect(html).toContain('Entender como funciona');
     expect(html).not.toContain('<img');
   });
 
@@ -37,9 +37,9 @@ describe('index build output', () => {
     expect(html).toContain('id="atendimento-individual"');
     expect(html).toContain('id="constelacao-familiar"');
     expect(html).toContain('id="vivencias"');
-    expect(html).toContain('Conhecer o atendimento individual');
-    expect(html).toContain('Conhecer a Constelação Familiar');
-    expect(html).toContain('Conhecer as próximas vivências');
+    expect(html).toContain('Consultar: Atendimento individual');
+    expect(html).toContain('Consultar: Constelação Familiar');
+    expect(html).toContain('Consultar: Vivências e workshops');
   });
 
   it('mantém hierarquia semântica com article e h3 por serviço', () => {

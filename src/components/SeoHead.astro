@@ -1,43 +1,54 @@
 ---
 import { siteConfig } from '../config/site.config';
+import { alternatePages, localeFromPath, localeInfo, locales, pagePath } from '../i18n/locales';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
 const { metadata, siteName } = siteConfig;
 
 const pageTitle = title ?? metadata.title;
 const pageDescription = description ?? metadata.description;
-const canonicalUrl = metadata.canonical.replace(/\/$/, '');
+const canonicalUrl = metadata.canonical ? `${metadata.canonical}${Astro.url.pathname}` : '';
 
-function resolveAbsoluteUrl(pathOrUrl: string): string {
-  if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
-    return pathOrUrl;
-  }
-
-  const normalizedPath = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
-  return `${canonicalUrl}${normalizedPath}`;
-}
-
-const ogImageUrl = resolveAbsoluteUrl(metadata.ogImage);
+const ogImageUrl = metadata.ogImage;
+const alternates =
+  metadata.indexable && !noindex && pagePath(Astro.url.pathname) === '/' ? alternatePages('/') : [];
 ---
 
 <meta name="description" content={pageDescription} />
-<link rel="canonical" href={canonicalUrl} />
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+{
+  alternates.map(({ locale: language, href }) => (
+    <link rel="alternate" hreflang={language} href={`${metadata.canonical}${href}`} />
+  ))
+}
+{
+  alternates.length > 0 && (
+    <link rel="alternate" hreflang="x-default" href={`${metadata.canonical}/`} />
+  )
+}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
-<meta property="og:image" content={ogImageUrl} />
-<meta property="og:url" content={canonicalUrl} />
-<meta property="og:locale" content="pt_BR" />
+{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+<meta property="og:locale" content={localeInfo[locale].og} />
+{
+  locales
+    .filter((language) => language !== locale)
+    .map((language) => <meta property="og:locale:alternate" content={localeInfo[language].og} />)
+}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={siteName} />
 
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={pageDescription} />
-<meta name="twitter:image" content={ogImageUrl} />
+{ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}

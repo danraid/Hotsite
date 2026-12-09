@@ -1,15 +1,17 @@
 ---
+import { translator } from '../../i18n/translate';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import { transicaoContent } from '../../content/transicao';
 
 const { quotes } = transicaoContent;
+const { t } = translator(Astro.url.pathname);
 ---
 
 <Section id="transicao" variant="warm-surface" dataSectionId="transicao">
   <Container class="transition__container">
     <blockquote class="transition__quote">
-      {quotes.map((quote) => <p class="transition__line">{quote}</p>)}
+      {quotes.map((quote) => <p class="transition__line">{t(quote)}</p>)}
     </blockquote>
   </Container>
 </Section>

@@ -1,4 +1,5 @@
 ---
+import { translator } from '../../i18n/translate';
 import Container from '../ui/Container.astro';
 import Prose from '../ui/Prose.astro';
 import Section from '../ui/Section.astro';
@@ -6,20 +7,21 @@ import TopicList from '../TopicList.astro';
 import { comoPossoAjudarContent } from '../../content/como-posso-ajudar';
 
 const { heading, intro, topics, integratedCareDisclaimer } = comoPossoAjudarContent;
+const { t } = translator(Astro.url.pathname);
 ---
 
 <Section id="como-posso-ajudar" dataSectionId="como-posso-ajudar">
   <Container class="help__container">
-    <h2 id="como-posso-ajudar-title" class="help__heading">{heading}</h2>
+    <h2 id="como-posso-ajudar-title" class="help__heading">{t(heading)}</h2>
 
     <Prose class="help__intro">
-      {intro.map((paragraph) => <p>{paragraph}</p>)}
+      {intro.map((paragraph) => <p>{t(paragraph)}</p>)}
     </Prose>
 
-    <TopicList items={topics} class="help__topics" />
+    <TopicList items={topics.map(t)} class="help__topics" />
 
     <Prose class="help__disclaimer">
-      <p>{integratedCareDisclaimer}</p>
+      <p>{t(integratedCareDisclaimer)}</p>
     </Prose>
   </Container>
 </Section>

@@ -1,26 +1,28 @@
 ---
+import { translator } from '../../i18n/translate';
 import Container from '../ui/Container.astro';
 import Prose from '../ui/Prose.astro';
 import Section from '../ui/Section.astro';
 import { contextoContent } from '../../content/contexto';
 
 const { opening, paragraphs, optionalLinkLabel, optionalLinkHref } = contextoContent;
+const { t, href } = translator(Astro.url.pathname);
 ---
 
 <Section id="contexto" dataSectionId="contexto">
   <Container class="context__container">
-    <h2 id="contexto-title" class="context__sr-only">Apresentação</h2>
+    <h2 id="contexto-title" class="context__sr-only">{t('Apresentação')}</h2>
 
     <blockquote class="context__pull-quote" aria-labelledby="contexto-title">
-      {opening.map((sentence) => <p>{sentence}</p>)}
+      {opening.map((sentence) => <p>{t(sentence)}</p>)}
     </blockquote>
 
     <div class="context__separator" aria-hidden="true"></div>
 
     <Prose class="context__prose">
-      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {paragraphs.map((paragraph) => <p>{t(paragraph)}</p>)}
       <p class="context__link-wrap">
-        <a href={optionalLinkHref} class="context__link">{optionalLinkLabel}</a>
+        <a href={href(optionalLinkHref)} class="context__link">{t(optionalLinkLabel)}</a>
       </p>
     </Prose>
   </Container>
