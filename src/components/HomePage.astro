@@ -6,7 +6,8 @@ import PrimaryButton from './ui/PrimaryButton.astro';
 import SecondaryButton from './ui/SecondaryButton.astro';
 import { siteConfig } from '../config/site.config';
 import { translator } from '../i18n/translate';
-import { homepageTranslator, type HomepageKey } from '../i18n/homepage-copy';
+import { homepageTranslator } from '../i18n/homepage-copy';
+import FeatureIcon from './FeatureIcon.astro';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const { locale, t, href } = translator(Astro.url.pathname);
@@ -14,17 +15,17 @@ const c = homepageTranslator(locale);
 const { primaryCta, whatsapp, workshopsUrl } = siteConfig;
 const bookingAvailable = primaryCta.href !== '/#cta-final';
 const whatsappUrl = buildWhatsAppUrl(whatsapp);
-const topics: HomepageKey[] = [
-  'topic1',
-  'topic2',
-  'topic3',
-  'topic4',
-  'topic5',
-  'topic6',
-  'topic7',
-  'topic8',
-  'topic9',
-];
+const topics = [
+  ['topic1', 'wave'],
+  ['topic2', 'spark'],
+  ['topic3', 'heart'],
+  ['topic4', 'leaf'],
+  ['topic5', 'bonds'],
+  ['topic6', 'shield'],
+  ['topic7', 'compass'],
+  ['topic8', 'sun'],
+  ['topic9', 'spiral'],
+] as const;
 const services = [
   {
     id: 'atendimento-individual',
@@ -32,6 +33,7 @@ const services = [
     copy: 'service1Copy',
     alt: 'service1Alt',
     message: 'service1Message',
+    icon: 'talk',
     src: '/assets/retrato.webp',
     width: 653,
     height: 1450,
@@ -42,6 +44,7 @@ const services = [
     copy: 'service2Copy',
     alt: 'service2Alt',
     message: 'service2Message',
+    icon: 'roots',
     src: '/assets/trajetoria.webp',
     width: 800,
     height: 600,
@@ -52,21 +55,22 @@ const services = [
     copy: 'service3Copy',
     alt: 'service3Alt',
     message: 'service3Message',
+    icon: 'group',
     src: '/assets/vivencias.webp',
     width: 800,
     height: 360,
   },
 ] as const;
 const pillars = [
-  ['pillar1', 'pillar1Copy'],
-  ['pillar2', 'pillar2Copy'],
-  ['pillar3', 'pillar3Copy'],
-  ['pillar4', 'pillar4Copy'],
+  ['pillar1', 'pillar1Copy', 'mind'],
+  ['pillar2', 'pillar2Copy', 'compass'],
+  ['pillar3', 'pillar3Copy', 'roots'],
+  ['pillar4', 'pillar4Copy', 'horizon'],
 ] as const;
 const steps = [
-  ['step1', 'step1Copy'],
-  ['step2', 'step2Copy'],
-  ['step3', 'step3Copy'],
+  ['step1', 'step1Copy', 'talk'],
+  ['step2', 'step2Copy', 'path'],
+  ['step3', 'step3Copy', 'sprout'],
 ] as const;
 
 function serviceHref(service: (typeof services)[number]) {
@@ -83,7 +87,10 @@ function serviceHref(service: (typeof services)[number]) {
     <Section id="hero" dataSectionId="hero" class="hero">
       <Container class="hero__container">
         <div id="inicio" class="hero__copy">
-          <p class="hero__name">{siteConfig.siteName}</p>
+          <p class="hero__name">
+            <FeatureIcon name="sprout" />
+            <span>{siteConfig.siteName}</span>
+          </p>
           <h1 id="hero-title" class="hero__headline">{c('heroTitle')}</h1>
           <p class="hero__support">{c('heroSupport')}</p>
           <p class="hero__modality">{c('modality')}</p>
@@ -117,7 +124,14 @@ function serviceHref(service: (typeof services)[number]) {
           <p>{c('themesIntro')}</p>
         </div>
         <ul class="themes__chips">
-          {topics.map((topic) => <li>{c(topic)}</li>)}
+          {
+            topics.map(([topic, icon]) => (
+              <li>
+                <FeatureIcon name={icon} />
+                <span>{c(topic)}</span>
+              </li>
+            ))
+          }
         </ul>
         <p class="section-note">{c('themesNote')}</p>
       </Container>
@@ -171,6 +185,7 @@ function serviceHref(service: (typeof services)[number]) {
                     decoding="async"
                   />
                   <div class="service-card__body">
+                    <FeatureIcon name={service.icon} />
                     <h3 id={`${service.id}-title`}>{c(service.title)}</h3>
                     <p>{c(service.copy)}</p>
                     <SecondaryButton
@@ -198,8 +213,9 @@ function serviceHref(service: (typeof services)[number]) {
           <p>{c('approach2')}</p>
           <div class="approach__pillars">
             {
-              pillars.map(([title, description]) => (
-                <div>
+              pillars.map(([title, description, icon]) => (
+                <div class="approach__pillar">
+                  <FeatureIcon name={icon} />
                   <h3>{c(title)}</h3>
                   <p>{c(description)}</p>
                 </div>
@@ -227,11 +243,14 @@ function serviceHref(service: (typeof services)[number]) {
         </div>
         <ol class="process-steps">
           {
-            steps.map(([title, description], index) => (
+            steps.map(([title, description, icon], index) => (
               <li>
-                <span class="process-steps__num" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+                <div class="process-steps__marker">
+                  <FeatureIcon name={icon} />
+                  <span class="process-steps__num" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
                 <h3>{c(title)}</h3>
                 <p>{c(description)}</p>
               </li>
@@ -244,6 +263,7 @@ function serviceHref(service: (typeof services)[number]) {
 
     <Section id="cta-final" dataSectionId="cta-final" class="contact">
       <Container class="contact__inner">
+        <FeatureIcon name="heart" />
         <p class="eyebrow">{c('contactEyebrow')}</p>
         <h2 id="cta-final-title">{c('contactTitle')}</h2>
         <p>{c('contactCopy')}</p>

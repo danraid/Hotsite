@@ -32,6 +32,18 @@ export function initSiteExperience(): void {
   );
   sections.forEach((section) => reveal.observe(section));
 
+  // Animate each icon when it becomes visible, without mouse interaction.
+  // Finite animations preserve reading comfort and respect reduced-motion in CSS.
+  const iconMotion = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.toggleAttribute('data-icon-active', entry.isIntersecting);
+      });
+    },
+    { threshold: 0.5 },
+  );
+  document.querySelectorAll('[data-icon-motion]').forEach((icon) => iconMotion.observe(icon));
+
   const updateNav = new IntersectionObserver(
     (entries) => {
       const current = entries.find((entry) => entry.isIntersecting);
