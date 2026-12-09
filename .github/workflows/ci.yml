@@ -50,3 +50,12 @@ jobs:
       - name: Build Application (Astro Build)
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build
+
+      - name: Verify multilingual production SEO
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          PUBLIC_SITE_URL: https://preview.example.pt
+          PUBLIC_INDEXABLE: 'true'
+        run: |
+          npm run build
+          node src/build/verify-localized-seo.mjs

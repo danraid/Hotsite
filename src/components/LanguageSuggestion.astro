@@ -1,0 +1,68 @@
+---
+import { localeInfo, localizedPath } from '../i18n/locales';
+
+const suggestions = {
+  'pt-PT': 'Prefere ler em português de Portugal?',
+  en: 'Would you prefer to read in English?',
+  es: '¿Prefieres leer en español?',
+} as const;
+const options = Object.keys(suggestions) as (keyof typeof suggestions)[];
+---
+
+{
+  Astro.url.pathname === '/' && (
+    <aside id="language-suggestion" class="language-suggestion" hidden>
+      {options.map((locale) => (
+        <a
+          href={localizedPath(locale)}
+          lang={locale}
+          hreflang={locale}
+          data-language-choice={locale}
+          data-language-suggestion={locale}
+          hidden
+        >
+          <span aria-hidden="true">{localeInfo[locale].flag}</span>
+          {suggestions[locale]}
+        </a>
+      ))}
+      <button type="button" data-language-dismiss>
+        Continuar em português do Brasil
+      </button>
+    </aside>
+  )
+}
+
+<style>
+  .language-suggestion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.75rem var(--container-padding-x);
+    background: var(--color-surface-warm);
+    font-size: var(--font-size-small);
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  a,
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    color: var(--color-brand-primary);
+    font: inherit;
+    font-weight: 600;
+  }
+
+  button {
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
