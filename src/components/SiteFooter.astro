@@ -38,7 +38,7 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
         <a class="site-footer__brand" href={homeLink('#hero')} aria-label={professionalName}>
           <img src="/assets/logo-lockup-light.svg" alt="" width="1746" height="475" />
         </a>
-        <p>{c('tagline')}</p>
+        <p class="site-footer__tagline">{c('tagline')}</p>
         {showTitle && <p class="site-footer__identity-title">{professionalTitle}</p>}
       </div>
 
@@ -174,13 +174,9 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
     color: var(--color-brand-primary);
   }
 
-  .site-footer__identity-name {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--font-size-h3);
-    font-weight: 600;
-    line-height: var(--line-height-heading);
-    color: var(--color-brand-primary);
+  .site-footer__tagline {
+    max-width: 22rem;
+    margin-top: 1.25rem;
   }
 
   .site-footer__identity-title {

@@ -34,6 +34,9 @@ describe('imported homepage', () => {
       expect(page).toContain(`src="/assets/${asset}.webp"`);
     }
     expect(page).toContain('src="/assets/logo-lockup-light.svg"');
+    expect(page).toContain('src="/assets/logo-mark.svg"');
+    expect(page).toContain('href="/favicon-32.png"');
+    expect(page).toContain('href="/apple-touch-icon.png"');
     expect(page).toContain('fetchpriority="high"');
     expect(page).toContain('loading="lazy"');
   });

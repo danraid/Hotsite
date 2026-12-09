@@ -21,3 +21,14 @@ specification tests; the new homepage reads the dedicated typed catalogue.
 The hero's real dimensions are 1050 × 1050, not the 1050 × 1312 in the source markup.
 The mobile hero image is given more vertical space than the source's 8.5rem crop.
 The source archive includes acolhimento.webp although its homepage does not render it.
+
+The supplied lockup contains light lettering. The header uses the source dark green, the full
+lockup on larger screens, and the original compact mark on small screens. All imported assets
+are exempt from format and line-ending transformations so Git preserves their exact hashes.
+
+The source domain and WhatsApp destination are provided in the original site configuration.
+The destination continues to use its PUBLIC_SITE_URL / PUBLIC_WHATSAPP_NUMBER configuration;
+confirm those production variables rather than changing the hosting target or silently overriding
+an existing configuration.
+
+Until all twelve original files have been committed and the CI checks pass, do not merge.

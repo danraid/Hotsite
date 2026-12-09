@@ -230,13 +230,58 @@
 }
 
 body .site-header {
-  background: var(--color-surface-warm);
-  box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--color-brand-primary) 7%, transparent);
+  background: var(--color-brand-primary);
+  color: var(--color-on-brand-primary);
+  box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--color-brand-primary) 12%, transparent);
 }
 
-body .site-header__brand img {
-  width: clamp(7rem, 17vw, 14rem);
+body .site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+body .site-header__lockup {
+  display: none;
+  width: clamp(9rem, 17vw, 14rem);
   height: auto;
+}
+
+body .site-header__mark {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+body .site-header__nav a,
+body .site-header__nav a:hover,
+body .site-header__nav a[aria-current='location'],
+body .site-header__menu-toggle {
+  color: var(--color-on-brand-primary);
+}
+
+body .site-header a:focus-visible,
+body .site-header button:focus-visible {
+  outline-color: var(--color-background-primary);
+}
+
+body .site-header .btn--primary {
+  background: var(--color-background-primary);
+  color: var(--color-brand-primary);
+}
+
+body .site-header .btn--primary:hover {
+  background: var(--color-surface-pale);
+}
+
+@media (min-width: 640px) {
+  body .site-header__lockup {
+    display: block;
+  }
+
+  body .site-header__mark {
+    display: none;
+  }
 }
 
 body .site-header__nav a[aria-current='location'],
@@ -267,9 +312,23 @@ body .site-footer :is(h2, p, a, li) {
   color: var(--color-on-footer);
 }
 
+body .site-footer__brand {
+  display: inline-block;
+  max-width: 100%;
+}
+
 body .site-footer__brand img {
   width: min(100%, 18rem);
   height: auto;
+}
+
+body .site-footer a:hover {
+  color: var(--color-background-primary);
+  text-decoration: underline;
+}
+
+body .site-footer a:focus-visible {
+  outline-color: var(--color-background-primary);
 }
 
 body button:focus-visible {
@@ -300,7 +359,6 @@ body a.btn {
 
 @media (max-width: 479px) {
   body .site-header__inner {
-    flex-wrap: wrap;
     gap: 0.375rem;
   }
 
@@ -344,6 +402,7 @@ body a.btn {
   }
 
   .homepage > section[data-entered] .section-intro,
+  .homepage > section[data-entered] .themes__chips li,
   .homepage > section[data-entered] .about__grid > img,
   .homepage > section[data-entered] .approach__grid > img,
   .homepage > section[data-entered] .service-card,
