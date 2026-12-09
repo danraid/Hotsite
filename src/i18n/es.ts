@@ -6,7 +6,9 @@ Cuidar la mente también es aprender a mirarse con mayor conciencia.
 Un espacio terapéutico, reservado y acogedor, de escucha y desarrollo personal para quienes desean cuidar su salud mental, comprender sus emociones, reconocer patrones y construir una vida con mayor sentido, equilibrio y autenticidad.
 Agendar una conversación
 Conocer las sesiones
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   context: `
 Quizás no necesites simplemente seguir adelante.
 Quizás sea el momento de comprender lo que has estado cargando, por qué se repiten determinados patrones y qué hay dentro de ti que pide una nueva dirección.
@@ -14,7 +16,9 @@ En muchos momentos aprendemos a encargarnos de todo, cumplir las expectativas y 
 El proceso terapéutico ofrece un espacio para bajar el ritmo, ordenar pensamientos y emociones, comprender la propia historia y encontrar formas más conscientes de relacionarse consigo mismo, con los demás y con la vida.
 Más allá de aliviar un malestar inmediato, se trata de construir recursos internos para afrontar los desafíos de la vida de forma más consciente, consistente e integrada.
 Cómo funciona
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   help: `
 Una mirada más allá del síntoma
 Cada persona llega con una historia, una manera propia de sentir y diferentes formas de afrontar sus dificultades.
@@ -38,7 +42,9 @@ Búsqueda de autoconocimiento, propósito y sentido;
 Dificultad para prosperar, recibir o mantener los logros;
 Deseo de desarrollar mayor conciencia y madurez emocional.
 El acompañamiento terapéutico también puede formar parte de una atención integrada en situaciones de ansiedad, depresión y otros malestares emocionales, respetando las necesidades de cada persona y, cuando esté indicado, el seguimiento de otros profesionales.
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   approach: `
 Conocimiento, escucha y profundidad
 Mi trabajo integra conocimientos de neurociencia, terapia cognitivo-conductual, logoterapia, terapia transpersonal y enfoque sistémico.
@@ -49,7 +55,9 @@ El enfoque transpersonal y la mirada sistémica permiten considerar dimensiones 
 No se trata de encajar tu historia en un único método.
 Se trata de construir un camino terapéutico personalizado, que respete quién eres, lo que has vivido y lo que deseas comprender o transformar.
 Conocer mi enfoque
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   about: `
 Una trayectoria dedicada al estudio de la mente, la conducta humana y los caminos de transformación.
 Soy Janaína Hollanda, con estudios de posgrado en neurociencias, terapia cognitivo-conductual y terapia transpersonal. También cuento con estudios de posgrado en logoterapia por el Instituto Portugués de Logoterapia, en Lisboa, y formación en constelaciones familiares.
@@ -58,7 +66,9 @@ Es necesario mirar a la persona en su totalidad: su historia, sus vínculos, sus
 Una transformación consistente no ocurre únicamente cuando comprendemos racionalmente lo vivido. Ocurre cuando conseguimos integrar conciencia, emoción, historia, decisiones y significado.
 Mi propósito es ofrecer un espacio reservado, seguro y respetuoso, donde cada persona pueda comprenderse con mayor claridad, desarrollar recursos internos y construir nuevas posibilidades de elección.
 Conocer mi trayectoria
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   services: `
 Caminos diferentes para momentos distintos
 Sesiones individuales
@@ -74,11 +84,15 @@ Experiencias y talleres
 Encuentros grupales cuidadosamente estructurados para profundizar en el autoconocimiento, las relaciones, la prosperidad, la pertenencia, la conciencia emocional y la construcción de una vida con mayor sentido.
 Experiencias que integran conocimiento, reflexión y prácticas de desarrollo personal.
 Conocer los próximos talleres
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   transition: `
 No todo lo que cargas comenzó contigo.
 Pero una nueva historia puede comenzar contigo.
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   process: `
 Cómo funciona
 El primer paso es una conversación inicial.
@@ -88,14 +102,18 @@ Las sesiones pueden realizarse de forma presencial o en línea, según la modali
 Todo el recorrido se lleva a cabo con discreción, confidencialidad, presencia y respeto por la singularidad de cada persona.
 Cuando la situación requiera atención médica, psicológica o de otro profesional de la salud, el proceso terapéutico debe entenderse como parte de una atención integrada y no como sustituto de la asistencia indicada.
 Agendar una conversación inicial
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   final: `
 No necesitas tener todas las respuestas para empezar.
 A veces, el primer movimiento es simplemente reconocer que hay algo en tu vida que merece ser observado con mayor presencia, cuidado y profundidad.
 Permítete comprender lo que sientes, acoger tu historia y construir una relación más consciente contigo mismo, con los demás y con la vida.
 Agendar una conversación
 Contactar por WhatsApp
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
   ui: `
 Inicio
 Sesiones
@@ -133,5 +151,7 @@ Información de privacidad del sitio de Janaína Hollanda.
 Información sobre cookies del sitio de Janaína Hollanda.
 Janaína Hollanda | Acompañamiento terapéutico y desarrollo personal
 Un espacio reservado de escucha, acompañamiento terapéutico y desarrollo personal. Conoce las sesiones individuales, las constelaciones familiares y los talleres.
-`.trim().split('\n'),
+`
+    .trim()
+    .split('\n'),
 };

@@ -3,7 +3,10 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = 'pt-BR';
 
-export const localeInfo: Record<Locale, { prefix: string; label: string; flag: string; og: string }> = {
+export const localeInfo: Record<
+  Locale,
+  { prefix: string; label: string; flag: string; og: string }
+> = {
   'pt-BR': { prefix: '', label: 'Português (Brasil)', flag: '🇧🇷', og: 'pt_BR' },
   'pt-PT': { prefix: '/pt-pt', label: 'Português (Portugal)', flag: '🇵🇹', og: 'pt_PT' },
   en: { prefix: '/en', label: 'English', flag: '🇬🇧', og: 'en_GB' },

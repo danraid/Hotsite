@@ -25,8 +25,12 @@ describe('localization', () => {
 
   it('localizes a WhatsApp greeting without changing the destination', () => {
     const original = 'Olá, gostaria de agendar uma conversa inicial.';
-    const url = new URL(translator('/en/').href(`https://wa.me/351912345678?text=${encodeURIComponent(original)}`));
+    const url = new URL(
+      translator('/en/').href(`https://wa.me/351912345678?text=${encodeURIComponent(original)}`),
+    );
     expect(url.pathname).toBe('/351912345678');
-    expect(url.searchParams.get('text')).toBe('Hello, I would like to schedule an initial conversation.');
+    expect(url.searchParams.get('text')).toBe(
+      'Hello, I would like to schedule an initial conversation.',
+    );
   });
 });

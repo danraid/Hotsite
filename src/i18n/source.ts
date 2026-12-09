@@ -16,7 +16,11 @@ export const source = {
     heroContent.primaryCtaLabel,
     heroContent.secondaryCtaLabel,
   ],
-  context: [...contextoContent.opening, ...contextoContent.paragraphs, contextoContent.optionalLinkLabel],
+  context: [
+    ...contextoContent.opening,
+    ...contextoContent.paragraphs,
+    contextoContent.optionalLinkLabel,
+  ],
   help: [
     comoPossoAjudarContent.heading,
     ...comoPossoAjudarContent.intro,
@@ -30,8 +34,16 @@ export const source = {
     ...atendimentosContent.services.flatMap((s) => [s.title, ...s.paragraphs, s.ctaLabel]),
   ],
   transition: [...transicaoContent.quotes],
-  process: [comoFuncionaContent.heading, ...comoFuncionaContent.steps, comoFuncionaContent.primaryCtaLabel],
-  final: [...ctaFinalContent.paragraphs, ctaFinalContent.primaryCtaLabel, ctaFinalContent.secondaryCtaLabel],
+  process: [
+    comoFuncionaContent.heading,
+    ...comoFuncionaContent.steps,
+    comoFuncionaContent.primaryCtaLabel,
+  ],
+  final: [
+    ...ctaFinalContent.paragraphs,
+    ctaFinalContent.primaryCtaLabel,
+    ctaFinalContent.secondaryCtaLabel,
+  ],
   ui: [
     'Início',
     'Atendimentos',
