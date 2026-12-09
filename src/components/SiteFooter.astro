@@ -60,7 +60,9 @@ const primaryCtaProps = primaryCta.external ? { target: '_blank', rel: 'noopener
         <h2 class="site-footer__heading">{t('Legal')}</h2>
         <ul class="site-footer__link-list">
           <li>
-            <a href={href(privacyPolicyPath)} class="site-footer__link">{t('Política de privacidade')}</a>
+            <a href={href(privacyPolicyPath)} class="site-footer__link"
+              >{t('Política de privacidade')}</a
+            >
           </li>
           {
             showCookiesLink && (
