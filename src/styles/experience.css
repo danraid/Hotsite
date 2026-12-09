@@ -416,6 +416,15 @@ body a.btn {
   overflow-wrap: anywhere;
 }
 
+.contact__phone a {
+  color: var(--color-on-footer);
+  text-underline-offset: 0.25em;
+}
+
+.contact__phone {
+  margin-top: 1rem;
+}
+
 .float-wa {
   position: fixed;
   inset: auto 1.25rem 1.25rem auto;
@@ -487,25 +496,36 @@ body a.btn {
     animation: icon-ring 3.6s ease-out both;
   }
 
-  .hero__media {
-    animation: photo-arrival 1.2s ease-out both;
+  [data-scroll-entered][data-scroll-motion] {
+    animation: scroll-rise 0.9s cubic-bezier(0.18, 0.72, 0.24, 1) both;
   }
 
-  .homepage > section[data-entered] .section-intro,
-  .homepage > section[data-entered] .themes__chips li,
-  .homepage > section[data-entered] .about__portrait,
-  .homepage > section[data-entered] .approach__grid > img,
-  .homepage > section[data-entered] .service-card,
-  .homepage > section[data-entered] .process-steps li {
-    animation: gentle-arrival 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  [data-scroll-entered][data-scroll-motion='left'] {
+    animation-name: scroll-left;
   }
 
-  .homepage > section[data-entered] .service-card:nth-child(2) {
-    animation-delay: 0.12s;
+  [data-scroll-entered][data-scroll-motion='right'] {
+    animation-name: scroll-right;
   }
 
-  .homepage > section[data-entered] .service-card:nth-child(3) {
-    animation-delay: 0.24s;
+  [data-scroll-entered][data-scroll-motion='card'] {
+    animation-name: scroll-card;
+  }
+
+  [data-scroll-delay='1'] {
+    animation-delay: 0.08s;
+  }
+
+  [data-scroll-delay='2'] {
+    animation-delay: 0.16s;
+  }
+
+  [data-scroll-entered]:focus-within {
+    animation: none;
+  }
+
+  .float-wa {
+    animation: whatsapp-arrival 0.65s ease-out both;
   }
 
   body .mobile-nav-drawer:not([hidden]) {
@@ -523,12 +543,62 @@ body a.btn {
   }
 }
 
-@keyframes photo-arrival {
+@keyframes scroll-rise {
   from {
-    transform: translateY(1rem) scale(0.98);
+    opacity: 0.35;
+    transform: translateY(28px);
   }
 
   to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-left {
+  from {
+    opacity: 0.4;
+    transform: translateX(-24px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes scroll-right {
+  from {
+    opacity: 0.4;
+    transform: translateX(24px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes scroll-card {
+  from {
+    opacity: 0.45;
+    transform: translateY(24px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes whatsapp-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
     transform: translateY(0) scale(1);
   }
 }

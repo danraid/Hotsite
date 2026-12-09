@@ -9,11 +9,13 @@ function readBuiltPrivacidadeHtml(): string {
 }
 
 describe('privacidade build output', () => {
-  it('gera rota estática sem inventar política legal', () => {
+  it('gera rota estática com informação de privacidade', () => {
     const html = readBuiltPrivacidadeHtml();
 
     expect(html).toContain('Política de privacidade');
-    expect(html).toContain('Conteúdo pendente de aprovação legal');
+    expect(html).toContain('Responsável pelo tratamento');
+    expect(html).toContain('Dados tratados e finalidades');
+    expect(html).not.toContain('Conteúdo pendente de aprovação legal');
     expect(html).toContain('name="robots" content="noindex"');
   });
 });

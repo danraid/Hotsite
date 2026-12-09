@@ -117,6 +117,26 @@ try {
       }
     }
   }
+  const legalPage = await browser.newPage({ locale: 'pt-BR' });
+  try {
+    await legalPage.goto(origin + '/cookies/');
+    await legalPage.evaluate(() => {
+      localStorage.setItem('hotsite-language', 'pt-BR');
+      localStorage.setItem('cookie-consent', 'rejected');
+    });
+    await legalPage.locator('#clear-site-preferences').click();
+    assert.deepEqual(
+      await legalPage.evaluate(() => [
+        localStorage.getItem('hotsite-language'),
+        localStorage.getItem('cookie-consent'),
+      ]),
+      [null, null],
+    );
+    console.log('PASS: local privacy preferences cleared');
+  } finally {
+    await legalPage.close();
+  }
+
   const motionPage = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     reducedMotion: 'no-preference',
@@ -124,6 +144,29 @@ try {
   });
   try {
     await motionPage.goto(origin + '/');
+    for (const selector of [
+      '.hero__headline',
+      '.about__portrait',
+      '.about__grid h2',
+      '.service-card',
+      '.contact__inner .btn',
+    ]) {
+      const element = motionPage.locator(selector).first();
+      await element.scrollIntoViewIfNeeded();
+      await motionPage.waitForFunction(
+        (query) => {
+          const target = document.querySelector(query);
+          return target?.hasAttribute('data-scroll-entered');
+        },
+        selector,
+        { timeout: 5000 },
+      );
+      const animation = await element.evaluate((target) => getComputedStyle(target).animationName);
+      assert.match(animation, /^scroll-(rise|left|right|card)$/);
+      console.log(`PASS: scroll-triggered content motion: ${selector}`);
+    }
+
+    await motionPage.reload();
     const icons = motionPage.locator('[data-icon-motion]');
     for (const index of [0, 1, 10, 13, 17, 20]) {
       const icon = icons.nth(index);
