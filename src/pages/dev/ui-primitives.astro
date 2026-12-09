@@ -12,7 +12,7 @@ import Container from '../../components/ui/Container.astro';
 import { siteConfig } from '../../config/site.config';
 ---
 
-<BaseLayout title="UI Primitives — Dev">
+<BaseLayout title="UI Primitives — Dev" noindex>
   <main id="main">
     <Section id="test" title="Primitivos UI" variant="default">
       <Container>
@@ -25,7 +25,7 @@ import { siteConfig } from '../../config/site.config';
             label={siteConfig.primaryCta.label}
             external={siteConfig.primaryCta.external}
           />
-          <SecondaryButton href="#atendimentos" label="Conhecer os atendimentos" />
+          <SecondaryButton href="/#atendimentos" label="Conhecer os atendimentos" />
         </div>
       </Container>
     </Section>

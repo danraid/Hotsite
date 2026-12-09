@@ -30,7 +30,7 @@ const analyticsRuntime = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || !siteConfig.metadata.indexable) && <meta name="robots" content="noindex" />}
     <title>{pageTitle}</title>
     <SeoHead title={pageTitle} description={description} />
   </head>
