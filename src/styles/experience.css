@@ -305,9 +305,9 @@
   object-fit: cover;
 }
 
-/* Keep the face and upper torso visible at every card width. */
+/* The riverside photograph uses the same centered framing as the other cards. */
 .homepage #atendimento-individual img {
-  object-position: 50% 7%;
+  object-position: 50% 50%;
 }
 
 .service-card__body {

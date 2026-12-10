@@ -24,14 +24,24 @@ describe('imported homepage', () => {
     expect(page).not.toContain('data-section-id="transicao"');
   });
 
-  it('renders the original brand, copy and photographs', () => {
+  it('renders the original brand, copy and updated photographs', () => {
     const page = html();
     expect(page).toContain('Janaina Raid');
     expect(page).toContain('Um espaço para se reencontrar.');
     expect(page).toContain('Olá, sou Janaina Raid.');
     expect(page).toContain('Caminhos diferentes para momentos distintos.');
-    for (const asset of ['hero', 'sobre', 'retrato', 'trajetoria', 'vivencias', 'natureza']) {
+    for (const asset of ['hero', 'sobre', 'trajetoria', 'constelacao-familiar', 'vivencias', 'natureza']) {
       expect(page).toContain(`src="/assets/${asset}.webp"`);
+    }
+    const assets = [
+      ['atendimento-individual', 'trajetoria'],
+      ['constelacao-familiar', 'constelacao-familiar'],
+      ['vivencias', 'vivencias'],
+    ];
+    for (const [id, asset] of assets) {
+      const card = page.match(new RegExp(`<article[^>]*id="${id}"[^>]*>[\\s\\S]*?</article>`))?.[0];
+      expect(card).toContain(`src="/assets/${asset}.webp"`);
+      expect(readFileSync(resolve('dist', 'assets', `${asset}.webp`)).length).toBeGreaterThan(0);
     }
     expect(page).toContain('src="/assets/logo-lockup-light.svg"');
     expect(page).toContain('src="/assets/logo-mark.svg"');
