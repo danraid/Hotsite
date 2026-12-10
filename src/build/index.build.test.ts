@@ -30,7 +30,14 @@ describe('imported homepage', () => {
     expect(page).toContain('Um espaço para se reencontrar.');
     expect(page).toContain('Olá, sou Janaina Raid.');
     expect(page).toContain('Caminhos diferentes para momentos distintos.');
-    for (const asset of ['hero', 'sobre', 'trajetoria', 'constelacao-familiar', 'vivencias', 'natureza']) {
+    for (const asset of [
+      'hero',
+      'sobre',
+      'trajetoria',
+      'constelacao-familiar',
+      'vivencias',
+      'natureza',
+    ]) {
       expect(page).toContain(`src="/assets/${asset}.webp"`);
     }
     const assets = [
