@@ -107,7 +107,7 @@ try {
         assert.ok(Math.abs(frame.bottom - portrait.bottom) < 1, `about bottom crop: ${name}`);
         const service = layout.individualImage;
         assert.ok(Math.abs(service.width / service.height - 1.5) < 0.02, `service ratio: ${name}`);
-        assert.equal(layout.individualPosition, '50% 7%', `service focus: ${name}`);
+        assert.equal(layout.individualPosition, '50% 50%', `service focus: ${name}`);
         assert.equal(layout.individualFit, 'cover', `service fit: ${name}`);
 
         assert.ok(layout.scrollWidth <= width + 1, `horizontal overflow: ${name}`);
